@@ -18,7 +18,6 @@ const starts = {
 };
 const message = document.querySelector("#message");
 const picture = document.querySelector("#picture");
-const truck = document.querySelector(".truck");
 const hint = document.querySelector("#hint");
 const listen = document.querySelector("#listen");
 const words = document.querySelector("#words");
@@ -44,7 +43,10 @@ function shuffle(items) {
 
 function startRound(number) {
   stage = number;
-  if (stage === 0) review.clear();
+  if (stage === 0) {
+    review.clear();
+    bolts.textContent = 0;
+  }
   deck = shuffle(rounds[stage] ?? [...review]);
   index = 0;
   score();
@@ -103,15 +105,16 @@ function choose(button) {
   hint.hidden = true;
   listen.hidden = true;
   button.className = "right";
-  truck.classList.add("jump");
   index++;
   score();
   setTimeout(() => {
-    truck.classList.remove("jump");
-    moving = false;
-    if (index < deck.length) showWord();
-    else finishRound();
-  }, 1550);
+    words.hidden = true;
+    race(() => {
+      moving = false;
+      if (index < deck.length) showWord();
+      else finishRound();
+    });
+  }, 500);
 }
 
 function finishRound() {

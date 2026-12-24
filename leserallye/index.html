@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LeseRallye</title>
   <link rel="stylesheet" href="stil.css">
+  <link rel="stylesheet" href="rennen.css">
+  <script defer src="rennen.js"></script>
   <script defer src="spiel.js"></script>
 </head>
 <body>
@@ -15,6 +17,7 @@
         <div class="score">
           <span id="round"></span>
           <div id="stars"></div>
+          <span class="bonus"><img src="blitz.svg" alt="Blitze"><span id="bolts">0</span></span>
         </div>
         <div class="tools">
           <button id="help" aria-label="Spielanleitung" aria-haspopup="dialog">?</button>
@@ -23,7 +26,14 @@
           </button>
         </div>
       </header>
-      <div class="truck"><img src="ninja.webp" alt="Ninja im Monstertruck"></div>
+      <div class="road" aria-hidden="true"></div>
+      <div class="obstacle" aria-hidden="true">
+        <img class="bolt" src="blitz.svg" alt="">
+        <img class="box" src="kiste.svg" alt="">
+      </div>
+      <div class="truck">
+        <div class="vehicle"><div class="flame"></div><img src="ninja.webp" alt="Ninja im Monstertruck"></div>
+      </div>
       <div class="delivery">
         <img src="drohne.svg" alt="Drohne">
         <div class="cargo">
@@ -47,6 +57,13 @@
         <button></button>
         <button></button>
       </div>
+      <div id="controls" hidden>
+        <button id="jump" aria-keyshortcuts="Space">
+          <svg viewBox="0 0 24 24"><path d="M3 13L12 4L21 13M3 21L12 12L21 21"/></svg>
+          Spring!
+        </button>
+        <span id="action" role="status">Hol die Blitze!</span>
+      </div>
       <button id="next" hidden></button>
     </section>
   </main>
@@ -54,6 +71,7 @@
     <h2 id="how">So geht’s</h2>
     <p>Schau dir das Bild unter der Drohne an. Lies die drei Wörter laut. Welches Wort passt?</p>
     <p>Tippe auf das Wort oder drücke 1, 2 oder 3. Für jedes richtige Wort bekommst du einen Stern!</p>
+    <p>Dann geht’s los! Tippe auf <b>Spring!</b> oder drücke die Leertaste. Spring über die Kisten und hol die Blitze für den Turbo. Dein Stern ist sicher!</p>
     <p>Mit <b>Tipp</b> siehst du den Anfang des Wortes. Du kannst es so oft versuchen, wie du willst.</p>
     <form method="dialog"><button>Weiter</button></form>
   </dialog>

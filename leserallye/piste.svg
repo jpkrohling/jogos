@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="120" viewBox="0 0 600 120" preserveAspectRatio="none">
+  <path fill="#f3a12d" d="M0 32h110l-20 5H0ZM490 32h110v5H444ZM150 82h130l-100 5ZM390 69l110-4 30 4ZM210 14h200l-155 6Z"/>
+  <path fill="#ffe384" d="M80 60h160l-55 5H60ZM300 31h156l-30 4H320ZM440 92h110l-68 5Z"/>
+  <path fill="#cf6825" d="M20 92l16-10 17 10ZM336 55l10-8 12 8ZM155 22l8-5 8 5ZM328 105l14-10 22 10Z"/>
+  <path fill="#fdc563" d="M20 90l16-10 9 5ZM328 104l14-11 13 6Z"/>
+</svg>

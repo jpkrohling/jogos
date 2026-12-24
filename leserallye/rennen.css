@@ -1,0 +1,140 @@
+.bonus {
+  display: flex;
+  align-items: center;
+  gap: .25em;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.bonus img { width: 1.15em }
+.road {
+  position: absolute;
+  bottom: 0;
+  width: 200%;
+  height: 19%;
+  background: url(piste.svg) 0 0 / 25% 100% repeat-x;
+  animation: road 6s linear infinite;
+}
+.vehicle { position: relative }
+.vehicle::after, .vehicle::before {
+  content: "";
+  position: absolute;
+  top: 82.4%;
+  left: 20.8%;
+  z-index: 1;
+  width: 17%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: url(ninja.webp) 14.82% 93.5% / 588.235% auto;
+  animation: spin 2.4s linear infinite;
+}
+.vehicle::after { left: 68%; background-position-x: 71.7% }
+.racing .road { animation-duration: 1.92s }
+.racing .vehicle::before, .racing .vehicle::after { animation-duration: .42s }
+.racing .delivery { animation: fly .35s ease-in both }
+.racing .truck {
+  width: min(27vw, 38vh);
+  left: 23%;
+  transition: width .32s, left .32s;
+}
+.racing .truck::after {
+  content: "";
+  position: absolute;
+  left: 11%;
+  bottom: 1%;
+  width: 6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffeda5;
+  box-shadow: -2vw -.7vw #fff0b5, -4vw .2vw #ffda7c;
+  animation: dust .4s ease-out infinite;
+}
+.turbo .truck::after { display: none }
+.turbo .flame {
+  position: absolute;
+  transform-origin: right;
+  left: -34%;
+  bottom: 31%;
+  width: 44%;
+  height: 22%;
+  background: linear-gradient(90deg, #fb2f00, #ffae00 43%, #ffff81 66%, white);
+  clip-path: polygon(0 10%, 54% 26%, 43% 0, 100% 20%, 100% 80%, 11% 98%, 39% 63%);
+  animation: exhaust .12s alternate infinite;
+}
+.turbo .road { animation-duration: .85s }
+.turbo .truck { animation: surge .85s ease-out }
+.turbo::after {
+  content: "";
+  position: absolute;
+  inset: 20% 0 0;
+  background: repeating-linear-gradient(transparent 0 5vh, #fff8 5vh calc(5vh + 3px), transparent calc(5vh + 4px) 7vh);
+  mask-image: linear-gradient(to right, black, transparent 22% 68%, black);
+  pointer-events: none;
+}
+.obstacle {
+  display: none;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(15vw, 12vh);
+  translate: -50%;
+}
+.racing .obstacle { display: block; transform: translateX(120vw) }
+.box, .bolt { position: absolute }
+.box { bottom: 9%; filter: drop-shadow(0 .55vh #60350077) }
+.bolt {
+  bottom: 48%;
+  left: 10%;
+  width: 80%;
+  filter: drop-shadow(0 0 9px #fff28a);
+}
+.collected .bolt { animation: power .42s ease-out both }
+.crash .box { animation: smash .55s ease-out both }
+#controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3vw;
+  font-size: min(4.4vh, 3.8vw);
+  font-weight: 900;
+}
+#jump {
+  padding: .24em 1.3em .4em;
+  gap: .35em;
+  background: var(--gold);
+  border-radius: .6em;
+  box-shadow: inset 0 -.16em #ff9300, 0 .13em #08122c;
+  font-size: 1.22em;
+}
+#action { width: 9em; color: var(--gold) }
+body:has(dialog[open]) .track *,
+body:has(dialog[open]) .track *::before,
+body:has(dialog[open]) .track *::after { animation-play-state: paused }
+@keyframes road { to { transform: translateX(-50%) } }
+@keyframes spin { to { transform: rotate(360deg) } }
+@keyframes fly { to { transform: translate(60%, -85vh) rotate(16deg); opacity: 0 } }
+@keyframes surge { 45% { translate: calc(-50% + 6vw) } }
+@keyframes dust {
+  from { transform: scale(.4) }
+  to { transform: translate(-430%, -120%) scale(2); opacity: 0 }
+}
+@keyframes exhaust { to { transform: scaleX(.8) } }
+@keyframes power { to { transform: translateY(-70%) scale(2.2); opacity: 0 } }
+@keyframes smash { to { transform: translate(260%, -150%) rotate(270deg); opacity: 0 } }
+@media (max-height: 480px) and (min-aspect-ratio: 6/5) {
+  .score { font-size: min(2vw, 3.3vh) }
+}
+@media (max-aspect-ratio: 4/5) {
+  .score { font-size: 2.65vw }
+  .racing h1 { visibility: hidden }
+  .racing .score { top: auto; font-size: 3.2vw }
+  .racing .truck { width: min(39vw, 25vh) }
+  #controls { flex-direction: column-reverse; gap: 2vh; font-size: 6vw }
+  #action { width: auto }
+  #jump { font-size: 1.55em; padding: .6em 1em .76em }
+}
+@media (prefers-reduced-motion: reduce) {
+  .road, .vehicle::after, .vehicle::before, .racing .delivery, .racing .truck::after,
+  .turbo::after, .collected .bolt, .crash .box { display: none }
+  .turbo .flame { animation: none }
+  .racing .truck { transition: none; animation: none }
+}

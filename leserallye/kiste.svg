@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#3d2430" stroke-width="4" stroke-linejoin="round">
+  <rect x="3" y="3" width="94" height="94" rx="6" fill="#b74b0e"/>
+  <path d="M35 10V90M65 10V90" stroke="#81300c"/>
+  <path fill="#ffad3e" d="M10 22L22 10L90 78L78 90ZM10 78L78 10L90 22L22 90Z"/>
+  <path fill="#ffcf60" fill-rule="evenodd" d="M3 4H97V96H3ZM17 18V82H83V18Z"/>
+  <path d="M10 10h1M90 10h1M10 90h1M90 90h1" stroke-width="6" stroke-linecap="round"/>
+</svg>
