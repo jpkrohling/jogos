@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gummibaerchens - Um jogo da Beatrix</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            background: #1a0a2e;
+            user-select: none;
+        }
+
+        /* ===== TELA INICIAL ===== */
+        #start-screen {
+            position: fixed; inset: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 100; transition: opacity 0.8s, transform 0.8s;
+        }
+        #start-screen.hidden { opacity: 0; transform: scale(1.1); pointer-events: none; }
+
+        .start-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            color: #fff; text-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+            margin-bottom: 10px; animation: bounceTitle 2s ease-in-out infinite;
+        }
+        .start-subtitle {
+            font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+            color: rgba(255,255,255,0.9); margin-bottom: 30px;
+            text-align: center; line-height: 1.6;
+        }
+        .start-gummies {
+            display: flex; gap: 10px; margin-bottom: 30px;
+            animation: wiggle 1.5s ease-in-out infinite;
+        }
+        .start-btn {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            padding: 15px 50px; border: none; border-radius: 50px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: #fff; cursor: pointer;
+            box-shadow: 0 8px 25px rgba(240, 87, 108, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .start-btn:hover { transform: scale(1.08); box-shadow: 0 12px 35px rgba(240, 87, 108, 0.6); }
+        .start-btn:active { transform: scale(0.95); }
+        .credit {
+            position: absolute; bottom: 20px;
+            font-size: 0.9rem; color: rgba(255,255,255,0.7);
+        }
+
+        /* ===== GUMMY BEAR SVG ===== */
+        .gummy-bear {
+            width: clamp(50px, 13vw, 85px);
+            height: clamp(60px, 15vw, 100px);
+            position: relative;
+            transition: transform 0.3s, filter 0.3s;
+        }
+        .gummy-bear svg { width: 100%; height: 100%; }
+
+        /* ===== HUD ===== */
+        .hud {
+            position: fixed; top: 0; left: 0; right: 0;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 20px; z-index: 10;
+            background: rgba(0,0,0,0.3); backdrop-filter: blur(10px);
+        }
+        .hud-item {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(0.85rem, 2.2vw, 1.2rem);
+            color: #fff; display: flex; align-items: center; gap: 8px;
+        }
+        .hud-center {
+            display: flex; gap: 6px; align-items: center;
+        }
+        .attempt-dot {
+            width: 18px; height: 18px; border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.1);
+            transition: all 0.4s;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px;
+        }
+        .attempt-dot.used-wrong {
+            background: #e74c3c; border-color: #e74c3c;
+            box-shadow: 0 0 8px rgba(231,76,60,0.5);
+        }
+        .attempt-dot.available {
+            background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.6);
+        }
+        .hearts { display: flex; gap: 4px; font-size: clamp(1rem, 2.5vw, 1.4rem); }
+        .heart { transition: transform 0.3s, opacity 0.3s; display: inline-block; }
+        .heart.lost { transform: scale(0) rotate(180deg); opacity: 0; }
+
+        /* ===== SALA ===== */
+        #game-container {
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            height: 100vh; position: relative;
+        }
+        #game-container.active { display: flex; }
+
+        .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+        .star {
+            position: absolute; background: white; border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        .room { position: relative; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+
+        .room-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.1rem, 3vw, 1.8rem);
+            color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .shelf {
+            background: linear-gradient(180deg, #8B5E3C, #6B3F1F);
+            border-radius: 15px; padding: 20px 15px 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.2);
+            position: relative; border: 3px solid #A0714F;
+        }
+        .shelf::before {
+            content: ''; position: absolute; top: -8px; left: -5px; right: -5px;
+            height: 12px; background: linear-gradient(180deg, #A0714F, #8B5E3C);
+            border-radius: 8px 8px 0 0; border: 2px solid #B8845A;
+        }
+
+        .bears-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: clamp(6px, 1.5vw, 14px);
+        }
+
+        .bear-slot {
+            display: flex; align-items: center; justify-content: center;
+            padding: 8px; border-radius: 15px; cursor: pointer;
+            transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.08);
+        }
+        .bear-slot:hover:not(.revealed):not(.disabled) {
+            transform: scale(1.12);
+            background: rgba(255,255,255,0.12);
+            box-shadow: 0 0 15px rgba(255,255,255,0.15);
+        }
+        .bear-slot:active:not(.revealed):not(.disabled) { transform: scale(0.95); }
+        .bear-slot.disabled { cursor: not-allowed; opacity: 0.5; }
+        .bear-slot.revealed-sweet {
+            background: rgba(76,175,80,0.25); border-color: #4CAF50;
+            box-shadow: 0 0 20px rgba(76,175,80,0.3);
+        }
+        .bear-slot.revealed-bitter {
+            background: rgba(244,67,54,0.25); border-color: #F44336;
+            box-shadow: 0 0 20px rgba(244,67,54,0.3);
+        }
+
+        /* ===== OVERLAYS ===== */
+        .message-overlay {
+            position: fixed; inset: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 20; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+            opacity: 0; pointer-events: none; transition: opacity 0.5s;
+        }
+        .message-overlay.show { opacity: 1; pointer-events: all; }
+        .message-emoji { font-size: clamp(3rem, 10vw, 6rem); animation: bounceTitle 1s ease-in-out infinite; }
+        .message-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.3rem, 4.5vw, 2.5rem);
+            color: #fff; text-align: center; margin: 15px 0;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+        }
+        .message-sub { font-size: clamp(0.85rem, 2.2vw, 1.1rem); color: rgba(255,255,255,0.8); margin-bottom: 25px; text-align: center; line-height: 1.5; }
+        .message-btn {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            padding: 12px 40px; border: none; border-radius: 50px;
+            color: #fff; cursor: pointer; transition: transform 0.2s;
+        }
+        .message-btn:hover { transform: scale(1.08); }
+        .message-btn:active { transform: scale(0.95); }
+        .btn-continue { background: linear-gradient(135deg, #43e97b, #38f9d7); box-shadow: 0 6px 20px rgba(67,233,123,0.4); }
+        .btn-retry { background: linear-gradient(135deg, #f093fb, #f5576c); box-shadow: 0 6px 20px rgba(240,87,108,0.4); }
+
+        #victory-screen, #gameover-screen {
+            position: fixed; inset: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 100; opacity: 0; pointer-events: none; transition: opacity 1s;
+        }
+        #victory-screen { background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #ffa726 100%); }
+        #gameover-screen { background: linear-gradient(135deg, #2c3e50, #4a69bd); }
+        #victory-screen.show, #gameover-screen.show { opacity: 1; pointer-events: all; }
+
+        .victory-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(2rem, 7vw, 5rem);
+            color: #fff; text-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+            animation: bounceTitle 1.5s ease-in-out infinite;
+        }
+        .victory-message {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: rgba(255,255,255,0.9); text-align: center;
+            margin: 20px 0 30px; line-height: 1.8;
+        }
+
+        /* Progress */
+        .level-dots {
+            position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 8px; z-index: 10;
+        }
+        .level-dot {
+            width: 12px; height: 12px; border-radius: 50%;
+            background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.5s;
+        }
+        .level-dot.completed { background: #43e97b; border-color: #43e97b; box-shadow: 0 0 10px rgba(67,233,123,0.5); }
+        .level-dot.current { background: #ffa726; border-color: #ffa726; box-shadow: 0 0 10px rgba(255,167,38,0.5); transform: scale(1.3); }
+
+        .level-progress { position: fixed; bottom: 0; left: 0; right: 0; height: 6px; background: rgba(255,255,255,0.1); z-index: 10; }
+        .level-progress-bar {
+            height: 100%; background: linear-gradient(90deg, #43e97b, #38f9d7, #f093fb, #f5576c);
+            border-radius: 0 4px 4px 0; transition: width 1s ease;
+        }
+
+        /* Hint */
+        .hint-bubble {
+            position: fixed; bottom: 45px; left: 50%; transform: translateX(-50%);
+            background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+            padding: 8px 22px; border-radius: 25px;
+            color: rgba(255,255,255,0.8); font-size: clamp(0.7rem, 1.8vw, 0.9rem);
+            z-index: 10; opacity: 0; transition: opacity 0.5s; pointer-events: none;
+            white-space: nowrap;
+        }
+        .hint-bubble.show { opacity: 1; }
+
+        /* Reaction + confetti */
+        .reaction {
+            position: fixed; font-size: 3.5rem; z-index: 50;
+            pointer-events: none; animation: floatUp 1.5s ease-out forwards;
+        }
+        .confetti-piece {
+            position: fixed; z-index: 30; pointer-events: none;
+            animation: confettiFall var(--fall-duration) linear forwards;
+        }
+
+        /* Animations */
+        @keyframes twinkle { 0%,100%{opacity:.2;transform:scale(.8)} 50%{opacity:1;transform:scale(1.2)} }
+        @keyframes bounceTitle { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        @keyframes wiggle { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
+        @keyframes floatUp {
+            0%{transform:scale(0) rotate(-20deg);opacity:1}
+            30%{transform:scale(1.3) rotate(10deg);opacity:1}
+            100%{transform:scale(.5) translateY(-150px) rotate(20deg);opacity:0}
+        }
+        @keyframes confettiFall {
+            0%{transform:translateY(-20px) rotate(0);opacity:1}
+            100%{transform:translateY(110vh) rotate(var(--rotation));opacity:0}
+        }
+        @keyframes shakeRoom { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
+        .shake { animation: shakeRoom 0.5s ease-in-out; }
+        @keyframes slideIn { from{transform:translateY(50px);opacity:0} to{transform:translateY(0);opacity:1} }
+        .slide-in { animation: slideIn 0.6s ease-out; }
+        @keyframes bearWobble {
+            0%{transform:rotate(0)} 25%{transform:rotate(-8deg)} 50%{transform:rotate(8deg)} 75%{transform:rotate(-4deg)} 100%{transform:rotate(0)}
+        }
+        .bear-slot:hover:not(.revealed):not(.disabled) .gummy-bear { animation: bearWobble 0.5s ease-in-out; }
+        @keyframes gentlePulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
+    </style>
+</head>
+<body>
+
+<!-- TELA INICIAL -->
+<div id="start-screen">
+    <div class="start-gummies" id="start-gummies"></div>
+    <div class="start-title">Gummibaerchens!</div>
+    <div class="start-subtitle">
+        Escolha os docinhos de gelatina certos!<br>
+        Cuidado com os amargos! 😜
+    </div>
+    <button class="start-btn" onclick="startGame()">Jogar!</button>
+    <div class="credit">Um jogo criado por Beatrix, 8 anos 🌟</div>
+</div>
+
+<!-- JOGO -->
+<div id="game-container">
+    <div class="stars" id="stars"></div>
+    <div class="hud">
+        <div class="hud-item">
+            <span id="level-text">Sala 1</span>
+            <span id="level-emoji">🌲</span>
+        </div>
+        <div class="hud-item hud-center">
+            <span style="font-size: 0.8em; opacity: 0.7;">Chances:</span>
+            <div id="attempt-dots" style="display:flex;gap:5px;"></div>
+        </div>
+        <div class="hud-item">
+            <div class="hearts" id="hearts"></div>
+        </div>
+    </div>
+
+    <div class="room" id="room">
+        <div class="room-title" id="room-title">Escolha um Gummibaerchen!</div>
+        <div class="shelf">
+            <div class="bears-grid" id="bears-grid"></div>
+        </div>
+    </div>
+
+    <div class="hint-bubble" id="hint-bubble"></div>
+    <div class="level-dots" id="level-dots"></div>
+    <div class="level-progress"><div class="level-progress-bar" id="progress-bar"></div></div>
+</div>
+
+<!-- OVERLAY -->
+<div class="message-overlay" id="message-overlay">
+    <div class="message-emoji" id="msg-emoji"></div>
+    <div class="message-text" id="msg-text"></div>
+    <div class="message-sub" id="msg-sub"></div>
+    <button class="message-btn" id="msg-btn"></button>
+</div>
+
+<!-- VITORIA -->
+<div id="victory-screen">
+    <div class="victory-title">Voce Venceu!</div>
+    <div id="victory-gummies" style="display:flex;gap:8px;margin:20px 0;animation:wiggle 1s ease-in-out infinite;"></div>
+    <div class="victory-message" id="victory-message"></div>
+    <button class="start-btn" onclick="restartGame()">Jogar de Novo!</button>
+    <div class="credit" style="bottom:20px;">Criado com amor por Beatrix 💖</div>
+</div>
+
+<!-- GAME OVER -->
+<div id="gameover-screen">
+    <div class="message-emoji">😢</div>
+    <div class="message-text">Oh nao! Acabaram as vidas!</div>
+    <div class="message-sub" id="gameover-sub"></div>
+    <div style="font-size:3rem;margin:15px 0;">🧸💔🧸</div>
+    <button class="start-btn btn-retry" onclick="restartGame()" style="margin-top:15px;">Tentar de Novo!</button>
+</div>
+
+<script>
+// ===== AUDIO =====
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
+function ensureAudio() { if (!audioCtx) audioCtx = new AudioCtx(); }
+function playNote(freq, dur, type='sine', vol=0.13) {
+    ensureAudio();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
+}
+function playSweet() { playNote(523,.15); setTimeout(()=>playNote(659,.15),100); setTimeout(()=>playNote(784,.3),200); setTimeout(()=>playNote(1047,.4),350); }
+function playBitter() { playNote(200,.3,'sawtooth',.07); setTimeout(()=>playNote(180,.3,'sawtooth',.07),150); setTimeout(()=>playNote(150,.5,'sawtooth',.05),300); }
+function playLevelUp() { [523,587,659,784,880,1047].forEach((n,i)=>setTimeout(()=>playNote(n,.2,'sine',.1),i*80)); }
+function playGameOver() { playNote(400,.4,'triangle',.1); setTimeout(()=>playNote(350,.4,'triangle',.1),300); setTimeout(()=>playNote(300,.4,'triangle',.1),600); setTimeout(()=>playNote(200,.8,'triangle',.08),900); }
+function playClick() { playNote(800,.05,'sine',.08); }
+function playVictory() { [523,523,587,659,659,784,784,1047].forEach((n,i)=>setTimeout(()=>playNote(n,.25,'sine',.1),i*120)); }
+
+// ===== GUMMY BEAR RENDERING =====
+// Cores classicas dos Gummibaerchen alemaes (Haribo)
+const SWEET_STYLES = [
+    { body: '#e53935', shine: '#ff8a80', name: 'Morango' },       // vermelho
+    { body: '#fb8c00', shine: '#ffcc80', name: 'Laranja' },       // laranja
+    { body: '#fdd835', shine: '#fff9c4', name: 'Limao' },         // amarelo
+    { body: '#43a047', shine: '#a5d6a7', name: 'Maca' },          // verde
+    { body: '#e91e63', shine: '#f48fb1', name: 'Framboesa' },     // rosa
+    { body: '#fff176', shine: '#fffde7', name: 'Abacaxi' },       // amarelo claro
+];
+
+const BITTER_STYLES_EASY = [
+    { body: '#4a635a', shine: '#6b7f76', name: '???' },   // verde escuro/mofo
+    { body: '#5d4037', shine: '#795548', name: '???' },   // marrom
+    { body: '#37474f', shine: '#546e7a', name: '???' },   // cinza escuro
+    { body: '#4e342e', shine: '#6d4c41', name: '???' },   // marrom escuro
+    { body: '#455a64', shine: '#607d8b', name: '???' },   // azul cinza
+    { body: '#3e2723', shine: '#5d4037', name: '???' },   // quase preto
+];
+
+// Niveis mais dificeis: amargos ficam mais bonitos
+const BITTER_STYLES_HARD = [
+    { body: '#7b1fa2', shine: '#ce93d8', name: '???' },   // roxo
+    { body: '#00897b', shine: '#80cbc4', name: '???' },   // teal
+    { body: '#c62828', shine: '#ef9a9a', name: '???' },   // vermelho escuro
+    { body: '#ef6c00', shine: '#ffcc80', name: '???' },   // laranja escuro
+    { body: '#ad1457', shine: '#f48fb1', name: '???' },   // magenta
+    { body: '#1565c0', shine: '#90caf9', name: '???' },   // azul
+];
+
+function createGummyBearSVG(bodyColor, shineColor, isSweet, difficulty) {
+    // difficulty: 0 = super facil, 1 = medio, 2+ = dificil
+    const faceOpacity = difficulty < 1 ? 1 : (difficulty < 2 ? 0.6 : 0);
+    const sparkles = isSweet && difficulty < 2;
+    const drips = !isSweet && difficulty < 1;
+
+    // Expressao: doce = sorriso, amargo = carranca (visivel nos niveis faceis)
+    let faceHTML = '';
+    if (faceOpacity > 0) {
+        if (isSweet) {
+            // Rosto feliz: olhinhos brilhantes + sorriso
+            faceHTML = `
+                <g opacity="${faceOpacity}">
+                    <!-- olhos felizes -->
+                    <ellipse cx="18" cy="18" rx="2.2" ry="2.5" fill="#fff"/>
+                    <ellipse cx="28" cy="18" rx="2.2" ry="2.5" fill="#fff"/>
+                    <ellipse cx="18.5" cy="18.5" rx="1.2" ry="1.4" fill="#222"/>
+                    <ellipse cx="28.5" cy="18.5" rx="1.2" ry="1.4" fill="#222"/>
+                    <!-- brilho nos olhos -->
+                    <circle cx="19.3" cy="17.5" r="0.6" fill="#fff"/>
+                    <circle cx="29.3" cy="17.5" r="0.6" fill="#fff"/>
+                    <!-- sorriso -->
+                    <path d="M18 24 Q23 29 28 24" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    <!-- bochechas rosadas -->
+                    <circle cx="14.5" cy="22" r="2.5" fill="#ff8a80" opacity="0.4"/>
+                    <circle cx="31.5" cy="22" r="2.5" fill="#ff8a80" opacity="0.4"/>
+                </g>`;
+        } else {
+            // Rosto de nojo: sobrancelhas franzidas + boca torta
+            faceHTML = `
+                <g opacity="${faceOpacity}">
+                    <!-- olhos apertados / bravos -->
+                    <line x1="15.5" y1="17" x2="20" y2="19" stroke="#222" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="26" y1="19" x2="30.5" y2="17" stroke="#222" stroke-width="1.8" stroke-linecap="round"/>
+                    <!-- sobrancelhas -->
+                    <line x1="15" y1="14" x2="20" y2="16" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+                    <line x1="26" y1="16" x2="31" y2="14" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+                    <!-- boca de nojo -->
+                    <path d="M18 25 Q21 22 24 26 Q27 22 28 25" stroke="#222" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+                    <!-- manchas verdes -->
+                    <circle cx="15" cy="28" r="1.5" fill="#2e7d32" opacity="0.3"/>
+                    <circle cx="32" cy="26" r="1" fill="#2e7d32" opacity="0.3"/>
+                </g>`;
+        }
+    }
+
+    // Brilho / efeito gelatinoso
+    const sparkleHTML = sparkles ? `
+        <g>
+            <circle cx="10" cy="8" r="1.5" fill="#fff" opacity="0.7">
+                <animate attributeName="opacity" values="0.7;0.2;0.7" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="35" cy="12" r="1" fill="#fff" opacity="0.5">
+                <animate attributeName="opacity" values="0.5;0.1;0.5" dur="1.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="14" cy="35" r="0.8" fill="#fff" opacity="0.4">
+                <animate attributeName="opacity" values="0.4;0.1;0.4" dur="1.8s" repeatCount="indefinite"/>
+            </circle>
+        </g>` : '';
+
+    // Gosma/manchas nos amargos (nivel facil)
+    const dripHTML = drips ? `
+        <g opacity="0.5">
+            <ellipse cx="14" cy="38" rx="2.5" ry="4" fill="#1b5e20"/>
+            <ellipse cx="33" cy="36" rx="2" ry="3" fill="#1b5e20"/>
+            <circle cx="20" cy="32" r="1.5" fill="#1b5e20" opacity="0.4"/>
+        </g>` : '';
+
+    return `<svg viewBox="0 0 46 50" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sombra -->
+        <ellipse cx="23" cy="48" rx="14" ry="2.5" fill="rgba(0,0,0,0.15)"/>
+
+        <!-- Corpo do ursinho - formato Gummibaerchen -->
+        <g>
+            <!-- Orelhas -->
+            <ellipse cx="15" cy="6" rx="5" ry="5" fill="${bodyColor}"/>
+            <ellipse cx="31" cy="6" rx="5" ry="5" fill="${bodyColor}"/>
+            <ellipse cx="15" cy="5.5" rx="3" ry="3" fill="${shineColor}" opacity="0.3"/>
+            <ellipse cx="31" cy="5.5" rx="3" ry="3" fill="${shineColor}" opacity="0.3"/>
+
+            <!-- Cabeca -->
+            <ellipse cx="23" cy="14" rx="12" ry="10" fill="${bodyColor}"/>
+
+            <!-- Corpo -->
+            <ellipse cx="23" cy="30" rx="11" ry="13" fill="${bodyColor}"/>
+
+            <!-- Barriga (highlight) -->
+            <ellipse cx="23" cy="29" rx="7" ry="9" fill="${shineColor}" opacity="0.25"/>
+
+            <!-- Bracinhos -->
+            <ellipse cx="10" cy="25" rx="4" ry="6" fill="${bodyColor}" transform="rotate(-15, 10, 25)"/>
+            <ellipse cx="36" cy="25" rx="4" ry="6" fill="${bodyColor}" transform="rotate(15, 36, 25)"/>
+
+            <!-- Perninhas -->
+            <ellipse cx="17" cy="42" rx="5" ry="5" fill="${bodyColor}"/>
+            <ellipse cx="29" cy="42" rx="5" ry="5" fill="${bodyColor}"/>
+
+            <!-- Brilho gelatinoso na cabeca -->
+            <ellipse cx="19" cy="10" rx="6" ry="4" fill="${shineColor}" opacity="0.35" transform="rotate(-10, 19, 10)"/>
+
+            <!-- Brilho no corpo -->
+            <ellipse cx="19" cy="26" rx="4" ry="7" fill="${shineColor}" opacity="0.2" transform="rotate(-5, 19, 26)"/>
+        </g>
+
+        ${dripHTML}
+        ${faceHTML}
+        ${sparkleHTML}
+    </svg>`;
+}
+
+// ===== CONFIG =====
+const TOTAL_LEVELS = 5;
+const MAX_LIVES = 5;
+const ATTEMPTS_PER_LEVEL = 3;
+
+const LEVEL_THEMES = [
+    { name: 'Floresta Encantada',  bg: 'linear-gradient(135deg, #1a472a, #2d6a4f)', emoji: '🌲', difficulty: 0 },
+    { name: 'Castelo de Cristal',  bg: 'linear-gradient(135deg, #1a1a4e, #4a3f8a)', emoji: '🏰', difficulty: 0.5 },
+    { name: 'Praia das Estrelas',  bg: 'linear-gradient(135deg, #0d3b66, #1d7874)', emoji: '🏖️', difficulty: 1 },
+    { name: 'Montanha de Nuvens',  bg: 'linear-gradient(135deg, #2c3e50, #8e44ad)', emoji: '⛰️', difficulty: 1.5 },
+    { name: 'Reino do Arco-Iris',  bg: 'linear-gradient(135deg, #c0392b, #e67e22, #f1c40f, #27ae60, #2980b9, #8e44ad)', emoji: '🌈', difficulty: 2 },
+];
+
+const SWEET_REACTIONS = ['😋','🤩','🎉','💚','✨','🥳','🍬'];
+const BITTER_REACTIONS = ['🤢','😝','😖','🥴','😬','💀'];
+const HINTS = [
+    'Os docinhos brilham mais! 🍬✨',
+    'Procure os mais coloridos! 🌈',
+    'Os amargos parecem estranhos... 🤔',
+    'Confie nos seus olhos! 👀',
+    'Qual parece mais gostoso? 😋',
+    'Os felizes sao doces! 😊',
+];
+const HINTS_HARD = [
+    'Agora ficou mais dificil! 🧐',
+    'Sera que esse e doce? 🤔',
+    'Tente a sorte! 🍀',
+    'Use seu instinto! ✨',
+];
+
+// ===== STATE =====
+let currentLevel = 0;
+let lives = MAX_LIVES;
+let bears = [];
+let canClick = true;
+let wrongThisLevel = 0;
+
+// ===== INIT =====
+function createStars() {
+    const c = document.getElementById('stars'); c.innerHTML = '';
+    for (let i = 0; i < 50; i++) {
+        const s = document.createElement('div'); s.className = 'star';
+        const sz = Math.random()*3+1;
+        s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--duration:${Math.random()*3+2}s;animation-delay:${Math.random()*3}s;`;
+        c.appendChild(s);
+    }
+}
+
+function renderStartBears() {
+    const c = document.getElementById('start-gummies');
+    c.innerHTML = '';
+    SWEET_STYLES.slice(0,4).forEach(s => {
+        const d = document.createElement('div');
+        d.className = 'gummy-bear';
+        d.innerHTML = createGummyBearSVG(s.body, s.shine, true, 0);
+        d.style.width = '55px'; d.style.height = '65px';
+        c.appendChild(d);
+    });
+    // Render victory gummies too
+    const v = document.getElementById('victory-gummies');
+    v.innerHTML = '';
+    SWEET_STYLES.slice(0,5).forEach(s => {
+        const d = document.createElement('div');
+        d.className = 'gummy-bear';
+        d.innerHTML = createGummyBearSVG(s.body, s.shine, true, 0);
+        d.style.width = '50px'; d.style.height = '60px';
+        v.appendChild(d);
+    });
+}
+
+function startGame() {
+    playClick();
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('game-container').classList.add('active');
+    currentLevel = 0; lives = MAX_LIVES;
+    createStars();
+    setupLevel();
+}
+
+function restartGame() {
+    playClick();
+    document.getElementById('victory-screen').classList.remove('show');
+    document.getElementById('gameover-screen').classList.remove('show');
+    document.getElementById('game-container').classList.add('active');
+    currentLevel = 0; lives = MAX_LIVES;
+    setupLevel();
+}
+
+function setupLevel() {
+    canClick = true;
+    wrongThisLevel = 0;
+
+    const theme = LEVEL_THEMES[currentLevel % LEVEL_THEMES.length];
+    document.body.style.background = theme.bg;
+
+    document.getElementById('level-text').textContent = `Sala ${currentLevel+1}`;
+    document.getElementById('level-emoji').textContent = theme.emoji;
+    updateHearts(); updateDots(); updateProgress(); updateAttempts();
+
+    // Selecionar estilos baseado na dificuldade
+    const diff = theme.difficulty;
+    const sweetPool = shuffle([...SWEET_STYLES]).slice(0, 4);
+    const bitterSource = diff >= 1.5 ? BITTER_STYLES_HARD : (diff >= 0.5 ? [...BITTER_STYLES_EASY, ...BITTER_STYLES_HARD.slice(0,2)] : BITTER_STYLES_EASY);
+    const bitterPool = shuffle([...bitterSource]).slice(0, 4);
+
+    const types = [];
+    for (let i = 0; i < 4; i++) types.push({ type: 'sweet', style: sweetPool[i] });
+    for (let i = 0; i < 4; i++) types.push({ type: 'bitter', style: bitterPool[i] });
+    shuffle(types);
+
+    bears = types.map(t => ({ ...t, revealed: false }));
+    renderBears();
+
+    const hints = diff < 1 ? HINTS : HINTS_HARD;
+    showHint(hints[Math.floor(Math.random()*hints.length)]);
+
+    const room = document.getElementById('room');
+    room.classList.remove('slide-in'); void room.offsetWidth; room.classList.add('slide-in');
+}
+
+function renderBears() {
+    const grid = document.getElementById('bears-grid');
+    grid.innerHTML = '';
+    const diff = LEVEL_THEMES[currentLevel % LEVEL_THEMES.length].difficulty;
+
+    bears.forEach((bear, i) => {
+        const slot = document.createElement('div');
+        slot.className = 'bear-slot';
+        if (bear.revealed) slot.classList.add(bear.type === 'sweet' ? 'revealed-sweet' : 'revealed-bitter');
+        slot.onclick = () => pickBear(i);
+
+        const gummy = document.createElement('div');
+        gummy.className = 'gummy-bear';
+
+        if (bear.revealed) {
+            // Mostrar resultado
+            if (bear.type === 'sweet') {
+                gummy.innerHTML = createGummyBearSVG(bear.style.body, bear.style.shine, true, 0);
+            } else {
+                gummy.innerHTML = createGummyBearSVG(bear.style.body, bear.style.shine, false, 0);
+            }
+        } else {
+            gummy.innerHTML = createGummyBearSVG(bear.style.body, bear.style.shine, bear.type === 'sweet', diff);
+        }
+
+        slot.appendChild(gummy);
+        grid.appendChild(slot);
+    });
+}
+
+function pickBear(index) {
+    if (!canClick || bears[index].revealed) return;
+    playClick();
+    canClick = false;
+
+    const bear = bears[index];
+    bear.revealed = true;
+
+    const slots = document.querySelectorAll('.bear-slot');
+    const slot = slots[index];
+    const rect = slot.getBoundingClientRect();
+
+    // Re-render this bear revealed
+    renderBears();
+
+    if (bear.type === 'sweet') {
+        playSweet();
+        spawnReaction(rect, SWEET_REACTIONS);
+        spawnConfetti(15);
+
+        setTimeout(() => {
+            if (currentLevel + 1 >= TOTAL_LEVELS) {
+                showVictory();
+            } else {
+                showMessage('🎉', 'Hmm, docinho!',
+                    `Proximo: ${LEVEL_THEMES[(currentLevel+1)%LEVEL_THEMES.length].name} ${LEVEL_THEMES[(currentLevel+1)%LEVEL_THEMES.length].emoji}`,
+                    'Proxima Sala!', 'btn-continue',
+                    () => { currentLevel++; setupLevel(); });
+                playLevelUp();
+            }
+        }, 800);
+
+    } else {
+        playBitter();
+        spawnReaction(rect, BITTER_REACTIONS);
+        document.getElementById('room').classList.add('shake');
+        setTimeout(() => document.getElementById('room').classList.remove('shake'), 500);
+
+        wrongThisLevel++;
+        updateAttempts();
+
+        setTimeout(() => {
+            if (wrongThisLevel >= ATTEMPTS_PER_LEVEL) {
+                // Perdeu as 3 chances deste nivel
+                lives--;
+                updateHearts();
+
+                if (lives <= 0) {
+                    showGameOver();
+                } else if (currentLevel > 0) {
+                    showMessage('😝', 'Tres erros! Voltando...',
+                        `Voltando para ${LEVEL_THEMES[(currentLevel-1)%LEVEL_THEMES.length].name}!\nVoce tem ${lives} vida${lives>1?'s':''}!`,
+                        'Continuar', 'btn-retry',
+                        () => { currentLevel--; setupLevel(); });
+                } else {
+                    showMessage('😝', 'Tres erros!',
+                        `Tente de novo! Voce tem ${lives} vida${lives>1?'s':''}!`,
+                        'Tentar de novo', 'btn-retry',
+                        () => { setupLevel(); });
+                }
+            } else {
+                // Ainda tem chances
+                const left = ATTEMPTS_PER_LEVEL - wrongThisLevel;
+                showHint(`Eca, amargo! Ainda tem ${left} chance${left>1?'s':''}! 💪`);
+                canClick = true;
+            }
+        }, 800);
+    }
+}
+
+function updateAttempts() {
+    const c = document.getElementById('attempt-dots');
+    c.innerHTML = '';
+    for (let i = 0; i < ATTEMPTS_PER_LEVEL; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'attempt-dot';
+        if (i < wrongThisLevel) {
+            dot.classList.add('used-wrong');
+            dot.textContent = '✕';
+        } else {
+            dot.classList.add('available');
+        }
+        c.appendChild(dot);
+    }
+}
+
+// ===== UI =====
+function updateHearts() {
+    const c = document.getElementById('hearts'); c.innerHTML = '';
+    for (let i = 0; i < MAX_LIVES; i++) {
+        const h = document.createElement('span');
+        h.className = 'heart' + (i >= lives ? ' lost' : '');
+        h.textContent = i < lives ? '❤️' : '🖤';
+        c.appendChild(h);
+    }
+}
+function updateDots() {
+    const c = document.getElementById('level-dots'); c.innerHTML = '';
+    for (let i = 0; i < TOTAL_LEVELS; i++) {
+        const d = document.createElement('div'); d.className = 'level-dot';
+        if (i < currentLevel) d.classList.add('completed');
+        if (i === currentLevel) d.classList.add('current');
+        c.appendChild(d);
+    }
+}
+function updateProgress() {
+    document.getElementById('progress-bar').style.width = (currentLevel/TOTAL_LEVELS)*100 + '%';
+}
+function showHint(text) {
+    const b = document.getElementById('hint-bubble');
+    b.textContent = text; b.classList.add('show');
+    setTimeout(() => b.classList.remove('show'), 3500);
+}
+function showMessage(emoji, text, sub, btnText, btnClass, onBtn) {
+    const o = document.getElementById('message-overlay');
+    document.getElementById('msg-emoji').textContent = emoji;
+    document.getElementById('msg-text').textContent = text;
+    document.getElementById('msg-sub').textContent = sub;
+    const btn = document.getElementById('msg-btn');
+    btn.textContent = btnText; btn.className = 'message-btn ' + btnClass;
+    btn.onclick = () => { playClick(); o.classList.remove('show'); onBtn(); };
+    o.classList.add('show');
+}
+function showVictory() {
+    playVictory(); spawnConfetti(50);
+    document.getElementById('victory-message').innerHTML =
+        `Voce passou por todas as ${TOTAL_LEVELS} salas!<br>Voce e um mestre dos Gummibaerchens! 🌟<br>Restaram ${lives} vida${lives>1?'s':''}! ❤️`;
+    document.getElementById('game-container').classList.remove('active');
+    document.getElementById('victory-screen').classList.add('show');
+}
+function showGameOver() {
+    playGameOver();
+    document.getElementById('gameover-sub').textContent = `Voce chegou ate a Sala ${currentLevel+1} de ${TOTAL_LEVELS}`;
+    document.getElementById('game-container').classList.remove('active');
+    document.getElementById('gameover-screen').classList.add('show');
+}
+
+// ===== EFFECTS =====
+function spawnReaction(rect, pool) {
+    const el = document.createElement('div'); el.className = 'reaction';
+    el.textContent = pool[Math.floor(Math.random()*pool.length)];
+    el.style.left = rect.left + rect.width/2 - 20 + 'px';
+    el.style.top = rect.top + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1500);
+}
+function spawnConfetti(count) {
+    const colors = ['#f093fb','#f5576c','#43e97b','#38f9d7','#ffa726','#42a5f5','#ffee58','#ab47bc'];
+    for (let i = 0; i < count; i++) {
+        const p = document.createElement('div'); p.className = 'confetti-piece';
+        const sz = Math.random()*10+6;
+        p.style.cssText = `width:${sz}px;height:${Math.random()>.5?sz:sz*2.5}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};left:${Math.random()*100}vw;top:-20px;--fall-duration:${Math.random()*2+1.5}s;--rotation:${Math.random()*720-360}deg;animation-delay:${Math.random()*.5}s;`;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 4000);
+    }
+}
+function shuffle(arr) { for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];} return arr; }
+
+// Init start screen bears
+renderStartBears();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Laserjagd – Peters Monstertruck</title>
+<style>
+*{box-sizing:border-box;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+body{margin:0;background:#59d5ff;overflow:hidden;font-family:"Arial Black",system-ui,sans-serif}
+canvas{display:block;width:100vw;height:100dvh;cursor:pointer}
+button{position:absolute;color:white;background:#19325e;border:3px solid #101e41;border-radius:50%;width:48px;height:48px;top:16px;right:16px;box-shadow:inset 0 3px #ffffff42,0 3px #101e41;cursor:pointer;font:900 21px Arial}
+button:active{translate:0 3px}
+button:focus-visible{outline:4px solid white}
+#pause{right:74px}
+#start{right:auto;top:60%;left:50%;transform:translate(-50%,-50%) skew(-7deg);border-radius:22px;background:linear-gradient(#ffad26,#ff601a);box-shadow:inset 0 5px #ffe183,0 6px #b83418,0 11px #101e41;border:solid 5px #101e41;width:auto;height:auto;white-space:nowrap;padding:.26em .85em;font:1000 min(5vh,6vw) "Arial Black",system-ui,sans-serif;text-shadow:0 3px #b93413}
+#start.replay{font-size:min(3.6vh,5vw)}
+#start:hover{filter:brightness(1.13)}
+@media(max-aspect-ratio: 1/1){#start{top:52%}button{width:42px;height:42px;top:9px}}
+</style>
+<canvas aria-label="Monstertruck mit der Maus bewegen. Tippen zum Schießen. Für den Superlaser gedrückt halten und loslassen."></canvas>
+<button id="start">▶ LOS!</button>
+<button id="pause" aria-label="Pause" hidden>Ⅱ</button>
+<button id="sound" aria-label="Ton ausschalten"><svg width="25" height="25" viewBox="0 0 24 24" fill="white" style="vertical-align:middle"><path d="M2 9h5l6-5v16l-6-5H2z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14" stroke="white" stroke-width="2" fill="none"/></svg></button>
+<script src="game.js"></script>
+</html>
