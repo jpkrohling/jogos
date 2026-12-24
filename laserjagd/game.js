@@ -138,13 +138,36 @@ function truck(x,y,k,shield){
       box(-164,-88,18,24,'#ff455c',4,ink)
     })
     wheel(-101);wheel(100)
+    box(-208,-92,103,36,'#4868a5',9,ink,6)
+    box(-218,-100,32,52,cyan,8,ink,6)
+    line([-208,-90,-208,-59],white,8)
+    for(let i=0;i<3;i++)line([-172+i*20,-82,-177+i*20,-66],cyan,7)
+    if(mode==='broken')line([-25,-150,-43,-127,-27,-124,-42,-108],white,6)
     if(shield){
-      dot(0,-62,210,'#35eaff22',cyan,5,148)
+      dot(0,-62,210,'#35eaff22',armor===1?'#ff4466':cyan,5,148)
       c.shadowColor=cyan;c.shadowBlur=15
       line([-177,-170,-207,-117,-207,-35,-172,13],cyan,16)
       line([-177,-170,-207,-117,-207,-35,-172,13],white,6)
     }
   })
+}
+function ninja(){
+  const scarf='#ff315e'
+  path([-30,-94,-81,-111,-118,-94+9*Math.sin(time*9),-83,-85,-47,-68],scarf,ink,6)
+  box(-38,-112,76,58,'#384579',17,ink,6)
+  for(const d of [-1,1]){
+    line([d*28,-92,d*58,-69],ink,26)
+    dot(d*58,-69,12,'#515a93',ink,5)
+  }
+  dot(0,-133,55,gradient(-188,100,'#535996','#171932'),ink,7)
+  box(-46,-149,94,37,'#ffcb8c',18,ink,5)
+  for(const d of [-1,1]){
+    dot(d*20,-129,6,ink,null,0,9)
+    line([d*9,-134,d*31,-143],ink,6)
+  }
+  box(-51,-165,102,15,scarf,7,ink,4)
+  path([0,-174,14,-158,0,-143,-14,-158],yellow,ink,4)
+  box(-36,-99,72,16,scarf,8,ink,4)
 }
 function drone(x,y,k){
   group(x,y,k,()=>{
@@ -156,6 +179,7 @@ function drone(x,y,k){
       dot(d*126,-69,10,'#fa4b93',ink)
       line([d*48,27,d*76,55,d*89,55],ink,12)
     }
+    ninja()
     box(-28,35,56,35,'#6846a7',12,ink,6)
     dot(0,59,17,'#ff1259',ink,5)
     dot(2,58,8,white)
@@ -302,6 +326,7 @@ function boss(x,y,k){
   },Math.sin(time*3)*.06)
 }
 let mode='title',paused=false,hits=0,age=0,target=.76,pos=.76,level=0
+let armor=3,aim=null
 let held=null,charge=0,shot=null,enemyAge=0,particles=[]
 const fighting=()=>mode==='chase'||mode==='boss'
 function cancelCharge(){
@@ -311,12 +336,13 @@ function cancelCharge(){
 function enter(next){
   mode=next
   age=enemyAge=0
+  aim=null
   hits=0
   shot=null
   cancelCharge()
 }
 function toggle(){
-  if(['win','title','next'].includes(mode))return
+  if(['win','title','next','broken'].includes(mode))return
   cancelCharge()
   paused=!paused
   if(!paused)resize()
@@ -331,7 +357,9 @@ start.onclick=()=>{
   if(paused)return toggle()
   if(!audio&&window.AudioContext)audio=new AudioContext()
   if(audio&&!muted)audio.resume()
-  level=mode==='next'?level+1:0
+  if(mode==='next')level++
+  if(mode==='win')level=0
+  armor=3
   start.classList.remove('replay')
   start.hidden=true;pause.hidden=false
   particles=[]
@@ -375,28 +403,58 @@ addEventListener('keydown',e=>{
   if(e.code==='Space'){e.preventDefault();if(!e.repeat)press('space')}
 })
 addEventListener('keyup',e=>{if(e.code==='Space')release('space')})
-function finish(){
-  enter(level===worlds.length-1?'win':'next')
+function finish(result){
+  enter(result)
   pause.hidden=true;start.hidden=false
   start.classList.add('replay')
-  start.textContent=mode==='win'?'▶ NOCH MAL!':'▶ '+worlds[level+1].name
+  start.textContent=mode==='next'?'▶ '+worlds[level+1].name:'▶ NOCH MAL!'
+  if(mode==='broken')return
   burst(W*.5,H*.33,120)
   ;[523,659,784,1046].forEach((f,i)=>beep(f,f,.43,i*.15))
 }
-function attack(dt,from,to,isBoss){
+function ninjaAttack(dt,dx,dy,tx,y){
+  for(let i=0;i<3;i++){
+    box(14+i*36,18,30,27,i<armor?'#51ff96':'#495078',7,ink,5)
+  }
+  enemyAge+=dt
+  if(enemyAge<1)return
+  if(aim===null)aim={x:pos,fromX:dx/W,fromY:dy/H}
+  const x=aim.x*W,p=(enemyAge-1)/2
+  const danger=Math.abs(tx-x)<105*s
+  const color=danger?'#ff315e':'#51ff96'
+  dot(x,y,105*s,'#ffffff33',color,6,42*s)
+  label(danger?'AUSWEICHEN!':'SICHER!',Math.min(x,W-108),y-63*s,portrait?24:29,color,6)
+  const [sx,sy]=mix([aim.fromX*W,aim.fromY*H],[x,y],p)
+  group(sx,sy,portrait?.8:1,()=>{
+    for(let i=0;i<4;i++){
+      path([-11,-7,4,-35,12,-9,8,8],'#ddeaff',ink,4)
+      c.rotate(Math.PI/2)
+    }
+    dot(0,0,10,'#ff315e',ink,4)
+  },time*9)
+  if(p<1)return
+  enemyAge=0
+  aim=null
+  if(!danger)return
+  armor--
+  burst(x,y,32)
+  beep(210,55,.35)
+  if(armor===0)finish('broken')
+}
+function bossAttack(dt,from,to){
   const world=worlds[level]
   enemyAge+=dt
-  const duration=isBoss?1.32:2.1-hits*.15
+  const duration=1.32
   const p=(enemyAge-.6)/duration
   if(p<0)return
   const head=mix(from,to,p)
   if(p<1){
-    if(isBoss&&level===1){
+    if(level===1){
       beam(mix(from,to,Math.max(0,p-.14)),head,'#ff4400',25)
       dot(...head,23,yellow,'#ff5600',8)
-    }else if(isBoss&&level===2){
+    }else if(level===2){
       for(const d of [-1,0,1])dot(head[0],head[1]+d*40*Math.sin(p*Math.PI),16,'#65fffba8',white,4)
-    }else beam(mix(from,to,Math.max(0,p-.16)),head,world.color,isBoss?28:14)
+    }else beam(mix(from,to,Math.max(0,p-.16)),head,world.color,28)
   }else{
     if(p-dt/duration<1)beep(380,840,.26)
     dot(...to,34+Math.sin(time*8)*3,'#29faff88',white,3)
@@ -426,7 +484,7 @@ function duel(dt,from,to){
       label(charge===1?'LOSLASSEN!':'LADEN …',W*.63,H*.32,portrait?28:38,yellow,8)
     }
   }else if(!shot&&hits===0){
-    label('Tippen oder halten',W*.5,H*.96,26,white,7)
+    label(isBoss||aim===null?'Tippen oder halten':'Ninja-Sternen ausweichen!',W*.5,H*.96,26,white,7)
   }
   if(!shot)return
   shot.elapsed+=dt
@@ -474,21 +532,24 @@ function logo(top,bottom){
 function render(dt){
   time+=dt;age+=dt
   const title=mode==='title',end=mode==='win'||mode==='next'
+  const broken=mode==='broken'
   const morph=mode==='transform'
-  const form=morph?Math.min(1,age/1.35):mode==='chase'||title?0:1
-  road+=dt*(title?62:360-270*form)
+  const form=morph?Math.min(1,age/1.35):mode==='chase'||title||broken?0:1
+  if(!broken)road+=dt*(title?62:360-270*form)
   pos+=(target-pos)*(1-Math.exp(-dt*8))
   worlds[level].scene()
-  const dx=W*(portrait?.22:.2),dy=H*(title?(portrait?.55:.39):.36)+Math.sin(time*2.7)*23
+  const droneScale=title?s*.94:Math.min(1.08,s*(.68+hits*.15))
+  const dx=W*(portrait?.22:.2)
+  const dy=H*(title?(portrait?.55:.39):mode==='chase'?.4:.36)+Math.sin(time*2.7)*23
   const tx=W*(title?.79:pos),ty=H*.90-63*s
   const k=Math.min(1.38,s*1.35)
   const ry=H*.9-218*k
-  if(title||mode==='chase')drone(dx,dy,s*(title?.94:.68+hits*.15))
+  if(title||mode==='chase')drone(dx,dy,droneScale)
   if(morph||mode==='boss')boss(dx,dy,s*(.95+hits*.06)*(morph?form:1))
   if(end){
     robot(W*.19,H*.90-218*k,k)
     truck(tx,ty,s,false)
-  }else if(form===0)truck(tx,ty,s,!title)
+  }else if(form===0)truck(tx,ty,s,!title&&!broken)
   else{
     const lift=Math.sin(form*Math.PI/2)
     const y=ty+(ry-ty)*lift
@@ -503,9 +564,11 @@ function render(dt){
       label('ROBOTER!',W*.51,H*.16,46,yellow,9)
       if(age>=1.35)enter('boss')
     }
-    if(mode==='victory'&&age>1.1)finish()
+    if(mode==='victory'&&age>1.1)finish(level===worlds.length-1?'win':'next')
   }
-  if(title||end){
+  if(broken){
+    logo('TRUCK','KAPUTT!')
+  }else if(title||end){
     if(title){
       logo('LASER','JAGD')
       label('Halten für Superlaser',W/2,H*(portrait?.665:.72),Math.max(18,22*s),white,7)
@@ -513,8 +576,9 @@ function render(dt){
     else logo(worlds[level].name,'GERETTET!')
   }else if(fighting()){
     const cannon=form?[tx,ry+55*k]:[tx-207*s,ty-74*s]
-    attack(dt,[dx,dy+55*s],form?[tx-187*k,ry+55*k]:cannon,form===1)
-    duel(dt,cannon,[dx,dy])
+    if(form)bossAttack(dt,[dx,dy+55*s],[tx-187*k,ry+55*k])
+    else ninjaAttack(dt,dx,dy+59*droneScale,tx,ty-196*s)
+    if(fighting())duel(dt,cannon,[dx,dy])
   }
   for(const p of particles){
     p.x+=dt*p.vx;p.y+=dt*p.vy;p.vy+=dt*850;p.life-=dt
