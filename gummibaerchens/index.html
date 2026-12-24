@@ -272,9 +272,19 @@
         }
         .bear-slot:hover:not(.revealed):not(.disabled) .gummy-bear { animation: bearWobble 0.5s ease-in-out; }
         @keyframes gentlePulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
+        #fullscreen {
+            position: fixed; bottom: 12px; right: 12px; z-index: 101;
+            width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+            color: white; background: rgba(0,0,0,.4); border: 2px solid rgba(255,255,255,.5);
+        }
     </style>
 </head>
 <body>
+<button id="fullscreen" hidden>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="display:block;margin:auto">
+    <path/>
+  </svg>
+</button>
 
 <!-- TELA INICIAL -->
 <div id="start-screen">
@@ -344,6 +354,30 @@
 </div>
 
 <script>
+const fullscreenButton = document.getElementById('fullscreen');
+if (document.fullscreenEnabled) {
+  function updateFullscreen() {
+    const active = document.fullscreenElement;
+    fullscreenButton.title = active ? 'Sair da tela cheia' : 'Tela cheia';
+    fullscreenButton.setAttribute('aria-label', fullscreenButton.title);
+    fullscreenButton.querySelector('path').setAttribute('d', active
+      ? 'M4 9H9V4 M20 9H15V4 M9 20V15H4 M15 20V15H20'
+      : 'M9 4H4V9 M15 4H20V9 M4 15V20H9 M20 15V20H15');
+  }
+  fullscreenButton.hidden = false;
+  updateFullscreen();
+  document.addEventListener('fullscreenchange', updateFullscreen);
+  fullscreenButton.onclick = async () => {
+    fullscreenButton.blur();
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (error) {
+      console.warn(error);
+    }
+  };
+}
+
 // ===== AUDIO =====
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx;

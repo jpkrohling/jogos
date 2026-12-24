@@ -16,7 +16,7 @@ function resize(){
   c.lineCap=c.lineJoin='round'
 }
 resize()
-addEventListener('resize',resize)
+addEventListener('resize',()=>{if(!paused)resize()})
 function paint(fill,stroke,width){
   if(fill){c.fillStyle=fill;c.fill()}
   if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke()}
@@ -319,6 +319,7 @@ function toggle(){
   if(['win','title','next'].includes(mode))return
   cancelCharge()
   paused=!paused
+  if(!paused)resize()
   start.hidden=!paused
   start.textContent='▶ WEITER'
   pause.hidden=paused
@@ -366,6 +367,7 @@ canvas.onlostpointercapture=e=>{if(held===e.pointerId)cancelCharge()}
 canvas.oncontextmenu=e=>e.preventDefault()
 addEventListener('blur',cancelCharge)
 addEventListener('keydown',e=>{
+  if(e.target===fullscreenButton&&e.code==='Space')return
   if(e.key==='Escape'&&!e.repeat)toggle()
   if(paused||!fighting())return
   if(e.key==='ArrowLeft')target=Math.max(.54,target-.07)
@@ -526,3 +528,27 @@ function frame(now){
   last=now;requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
+
+const fullscreenButton = document.getElementById('fullscreen');
+if (document.fullscreenEnabled) {
+  function updateFullscreen() {
+    const active = document.fullscreenElement;
+    fullscreenButton.title = active ? 'Vollbild verlassen' : 'Vollbild';
+    fullscreenButton.setAttribute('aria-label', fullscreenButton.title);
+    fullscreenButton.querySelector('path').setAttribute('d', active
+      ? 'M4 9H9V4 M20 9H15V4 M9 20V15H4 M15 20V15H20'
+      : 'M9 4H4V9 M15 4H20V9 M4 15V20H9 M20 15V20H15');
+  }
+  fullscreenButton.hidden = false;
+  updateFullscreen();
+  document.addEventListener('fullscreenchange', updateFullscreen);
+  fullscreenButton.onclick = async () => {
+    fullscreenButton.blur();
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (error) {
+      console.warn(error);
+    }
+  };
+}

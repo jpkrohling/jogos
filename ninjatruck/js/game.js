@@ -47,12 +47,19 @@ export class Game {
   }
 
   resize() {
+    const oldX = this.arenaX, oldY = this.arenaY;
+    const oldWidth = this.arenaWidth, oldHeight = this.arenaHeight;
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
-    this.arenaWidth = Math.min(this.canvas.width - 40, 800);
-    this.arenaHeight = Math.min(this.canvas.height - 40, 600);
+    this.arenaWidth = Math.max(1, Math.min(this.canvas.width - 40, 800));
+    this.arenaHeight = Math.max(1, Math.min(this.canvas.height - 40, 600));
     this.arenaX = (this.canvas.width - this.arenaWidth) / 2;
     this.arenaY = (this.canvas.height - this.arenaHeight) / 2;
+    if (!this.truck) return;
+    for (const actor of [this.truck, ...this.enemies]) {
+      actor.x = this.arenaX + (actor.x - oldX) * this.arenaWidth / oldWidth;
+      actor.y = this.arenaY + (actor.y - oldY) * this.arenaHeight / oldHeight;
+    }
   }
 
   start() {
