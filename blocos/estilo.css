@@ -8,7 +8,7 @@ body {
   background: radial-gradient(#fff9 1.4px, transparent 1.6px) 0 0 / 24px 24px, #c0e8fb;
   font: 800 16px ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
 }
-header, h1, nav, .camera, .actions, #colors { display: flex; align-items: center }
+header, h1, .camera, .actions { display: flex; align-items: center }
 header {
   background: var(--paper);
   border-bottom: 3px solid;
@@ -39,9 +39,9 @@ button:hover:enabled { filter: brightness(.96) }
 button:active:enabled { transform: translateY(3px); box-shadow: none }
 button:disabled { opacity: .42; cursor: default }
 button:focus-visible { outline: 4px solid #e32770; outline-offset: 3px }
-nav { gap: 8px; position: absolute; left: 50%; transform: translateX(-50%) }
-nav button { padding: 0 24px }
-nav [aria-pressed=true], .yellow { background: #ffda38 }
+#models { position: absolute; left: 50%; transform: translateX(-50%); padding: 0 24px }
+#models:active { transform: translate(-50%, 3px) }
+.yellow { background: #ffda38 }
 #full, .close, #back, .camera button { font: bold 28px Arial; width: 46px; padding: 0 }
 main {
   display: grid;
@@ -90,10 +90,10 @@ aside, dialog {
   gap: 7px;
   margin: 0 0 14px;
 }
-#kit button { position: relative; padding: 0 16px 0 2px; border-radius: 10px }
+#kit button { position: relative; padding: 0 5px 2px; border-radius: 10px; text-align: left; font-size: 13px }
 #kit button[aria-pressed=true] { background: #ffea85; border-color: #2161d1 }
-#kit canvas { display: block; height: clamp(42px, 7vh, 60px); max-width: 100%; margin: auto; object-fit: contain }
-#kit span { position: absolute; right: 4px; bottom: 3px; font-size: 13px }
+#kit canvas { display: block; height: clamp(30px, 5vh, 46px); width: 100%; margin: auto; object-fit: contain }
+#kit span { position: absolute; right: 5px; bottom: 2px; color: #365b83 }
 #turn { padding: 0 6px; font-size: 14px }
 #move { position: absolute; bottom: 1%; right: 2%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
 #move button { width: 44px; padding: 0; font-size: 22px }
@@ -101,34 +101,46 @@ output { white-space: normal; width: 98% }
 h2, h3 { margin: 0; letter-spacing: -.04em }
 h2 { font-size: clamp(24px,2.1vw,32px) }
 h3 { font-size: 21px; margin: 2px 0 10px }
-#car canvas { display: block; width: 100%; margin: 8px auto }
+
 #progress { display: flex; gap: 4px; margin: 4px 0 8px }
 #progress span { height: 10px; flex: 1; background: #dce5ec; border-radius: 4px }
 #progress .done { background: #19ad85 }
 small { color: #365b83; font-size: 15px }
 .actions { gap: 10px }
 #place { flex: 1; font-size: 18px }
-#colors { justify-content: space-between; margin: 22px 0 }
-#colors button { min-height: 0; width: 11%; aspect-ratio: 1; padding: 0; border-radius: 50% }
-#colors [aria-pressed=true] { outline: 3px solid; outline-offset: 3px }
-#pieces { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px }
-#pieces button { padding: 4px; font-size: 14px }
-#pieces canvas { width: 100%; display: block }
-#pieces [aria-pressed=true], #car { background: #e2f5ff; border-color: #2161d1 }
-#box .actions { margin-top: 20px; flex-wrap: wrap; justify-content: center }
-#box .actions button { padding: 0 9px; font-size: 14px }
-#rotate { background: #ffda38 }
-dialog { width: 360px; color: inherit }
+dialog { color: inherit }
 dialog::backdrop { background: #11295299 }
 .close { float: right }
-#car { width: 100%; margin-top: 20px; padding-bottom: 20px; font-size: 20px }
-#car small { display: block; margin-top: 4px }
+#library { padding: clamp(24px, 7vh, 80px) 16px; text-align: center }
+#library h2 { font-size: clamp(24px, 4vw, 44px); margin-bottom: 28px }
+#library div {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 860px;
+  margin: auto;
+}
+#library button {
+  background: var(--paper);
+  padding: 16px 18px 24px;
+  font-size: 24px;
+  border: 3px solid;
+  border-radius: 24px;
+  box-shadow: 0 6px, 0 14px #18457524;
+}
+#library canvas { display: block; width: 100%; margin: 0 auto 12px }
+#library small { display: block; margin-top: 6px }
+@media (max-width: 600px) {
+  #library div { grid-template-columns: 1fr; max-width: 360px }
+  #library button { font-size: 20px; padding: 10px 12px 14px }
+  #library canvas { width: min(100%, 37vh); margin-bottom: 4px }
+}
 @media (max-width: 760px) {
   header { height: 66px; padding: 0 10px }
   h1 { font-size: 26px; letter-spacing: -2px }
   #logo { width: 34px; margin-right: 2px }
-  nav { position: static; transform: none; gap: 5px }
-  nav button { padding: 0 8px; font-size: 13px }
+  #models { position: static; transform: none; padding: 0 12px }
+  #models:active { transform: translateY(3px) }
   #full { width: 36px; font-size: 21px }
   main { height: calc(100dvh - 66px); min-height: 570px; padding: 0 10px 12px; grid-template: 1fr auto / 100% }
   aside { padding: 10px 14px 14px; border-radius: 18px; width: min(100%,500px); justify-self: center }
@@ -136,24 +148,17 @@ dialog::backdrop { background: #11295299 }
   #book { padding: 8px 10px 12px }
   #zoom { grid-area: 1 / 1 / 4 / 2 }
   #kit { grid-column: 1 / -1; grid-template-columns: repeat(5,1fr); margin: 3px 0 10px; gap: 6px }
-  #kit span { font-size: 11px; right: 2px }
-  #kit button { padding: 0 12px 0 0 }
-  #kit canvas { height: 42px }
+  #kit span { right: 3px }
+  #kit button { padding-inline: 3px; font-size: 11px }
+  #kit canvas { height: 31px }
   #move { bottom: 8px; right: 0 }
   #stage:has(#move:not([hidden])) .camera { left: 0; transform: none; gap: 6px }
   #turn, #place { font-size: 14px }
-  #box h2 { display: none }
   h2, h3 { font-size: 17px }
   h3 { margin: 2px 0 8px }
   #progress { margin: 6px 0 }
   #progress span { height: 6px }
   .actions { grid-column: 1 / -1 }
-  #colors { margin: 2px 4px 12px }
-  #colors button { max-width: 32px }
-  #pieces { grid-template-columns: repeat(6,1fr); gap: 5px }
-  #pieces button { padding: 1px; border-radius: 9px; font-size: 11px }
-  #box .actions { margin-top: 10px; gap: 6px }
-  #box .actions button { padding: 0 6px; font-size: 12px }
   output, .camera { font-size: 14px }
   .camera { bottom: 10px }
 }

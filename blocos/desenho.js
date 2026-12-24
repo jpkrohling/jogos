@@ -80,6 +80,17 @@ export function scene(canvas, scale, center, angle = 0) {
     face([a, b, c, e], color)
     ctx.strokeStyle = '#ffffff88'
     ctx.stroke()
+    if (piece.window && (angle === 0 || angle === 3)) {
+      ctx.save()
+      ctx.translate(...(angle === 0 ? e : c))
+      ctx.transform(angle === 0 ? .8 : .6, angle === 0 ? .3 : -.4, 0, 1, 0, 0)
+      ctx.strokeStyle = '#fff'
+      ctx.lineWidth = .09
+      ctx.strokeRect(.1, .06, 1.8, .7)
+      ctx.fillStyle = '#fff'
+      ctx.fillRect(.95, .06, .1, .7)
+      ctx.restore()
+    }
     if (piece.police) {
       const across = d > w
       ctx.save()
@@ -116,8 +127,11 @@ export function scene(canvas, scale, center, angle = 0) {
   }
 
   function build(pieces) {
-    const blocks = pieces.map(piece => ({ piece, ...turn(piece, angle) }))
-    blocks.sort((a, b) => a.piece.z - b.piece.z || a.x + a.y - b.x - b.y)
+    const blocks = pieces.map(piece => {
+      const { x, y, w, d } = turn(piece, angle)
+      return { piece, depth: .3 * (x + w / 2) + .4 * (y + d / 2) }
+    })
+    blocks.sort((a, b) => a.piece.z - b.piece.z || a.depth - b.depth)
     for (const { piece } of blocks) brick(piece)
   }
 

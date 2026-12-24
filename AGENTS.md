@@ -25,4 +25,8 @@ Revise o diff e os arquivos novos com as skills aplicáveis. Se alguma estiver i
 - `adversarial-review` — peça uma revisão independente, somente leitura, sem antecipar suas conclusões. Tente refutar as afirmações alteradas comparando documentação, textos na tela e comportamento do jogo. Aponte contradições com arquivo e linha.
 - `code-simplicity-reviewer` — procure duplicações, abstrações e dependências dispensáveis. Confira se a mudança pode ser menor sem perder o comportamento pedido.
 
-Rode `/simplify` antes de cada commit. Relate o que testou e as lacunas. Não publique em nome de outra pessoa sem aprovação do texto exato.
+Rode `/simplify` antes de cada commit. Relate o que testou e as lacunas.
+
+## Publicação
+
+Neste projeto, após testar e revisar, faça o commit das alterações da tarefa e envie diretamente para `origin/main` sem pedir nova confirmação. Confira a publicação no GitHub Pages. Para mensagens e outras publicações em nome do usuário, peça aprovação do texto exato.
