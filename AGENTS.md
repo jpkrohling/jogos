@@ -16,4 +16,13 @@ Preserve as escolhas das crianças sobre regras, idioma e arte. Não inclua novo
 
 - Site ou jogo → [rode o catálogo](README.md#como-rodar) e entre pelo cartão. Confira o console e os recursos locais. Execute os cenários relevantes do guia local. Se mexer no catálogo, teste também sob um prefixo como `/jogos/`, abra todos os cartões e confira as capas em tela larga e estreita.
 - Documentação → confira links, comandos e nomes citados contra os arquivos atuais.
-- Revise o diff e os arquivos novos. Relate o que testou e as lacunas. Antes de um commit, rode `/simplify`. Não publique em nome de outra pessoa sem aprovação do texto exato.
+
+## Revisões antes do commit
+
+Revise o diff e os arquivos novos com as skills aplicáveis. Se alguma estiver indisponível, faça a verificação descrita e indique que a revisão foi manual.
+
+- `context-engineer` — ao alterar instruções para agentes, confira se a raiz aponta para o guia certo e se cada regra aparece só no escopo em que é necessária.
+- `adversarial-review` — peça uma revisão independente, somente leitura, sem antecipar suas conclusões. Tente refutar as afirmações alteradas comparando documentação, textos na tela e comportamento do jogo. Aponte contradições com arquivo e linha.
+- `code-simplicity-reviewer` — procure duplicações, abstrações e dependências dispensáveis. Confira se a mudança pode ser menor sem perder o comportamento pedido.
+
+Rode `/simplify` antes de cada commit. Relate o que testou e as lacunas. Não publique em nome de outra pessoa sem aprovação do texto exato.

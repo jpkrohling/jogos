@@ -7,7 +7,8 @@ Comece pela experiência de quem joga. Descreva o que a criança quer fazer, o q
 1. Indique o jogo ou o catálogo e peça ao agente para seguir o [AGENTS.md](AGENTS.md) e o guia da pasta afetada.
 2. Mantenha a mudança focada. Evite reformular outros jogos ao corrigir um controle.
 3. [Abra o catálogo local](README.md#como-rodar) e reproduza a situação antes e depois. Para mudanças visuais ou de controle, confira também uma tela pequena com toque.
-4. Na proposta de mudança, resuma o efeito para quem joga, os cenários testados e o que ficou sem testar. Para alterações visuais, inclua uma captura quando ela ajudar na revisão.
+4. Faça as [revisões antes do commit](AGENTS.md#revisões-antes-do-commit).
+5. Na proposta de mudança, resuma o efeito para quem joga, os cenários testados e o que ficou sem testar. Para alterações visuais, inclua uma captura quando ela ajudar na revisão.
 
 ## Como adicionar um jogo
 
