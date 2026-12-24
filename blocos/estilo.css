@@ -115,9 +115,9 @@ dialog::backdrop { background: #11295299 }
 #library h2 { font-size: clamp(24px, 4vw, 44px); margin-bottom: 28px }
 #library div {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
-  max-width: 860px;
+  max-width: 1160px;
   margin: auto;
 }
 #library button {
@@ -130,7 +130,8 @@ dialog::backdrop { background: #11295299 }
 }
 #library canvas { display: block; width: 100%; margin: 0 auto 12px }
 #library small { display: block; margin-top: 6px }
-@media (max-width: 600px) {
+#spin { grid-column: 1 / -1; margin-bottom: 14px; background: #adf1d0 }
+@media (max-width: 760px) {
   #library div { grid-template-columns: 1fr; max-width: 360px }
   #library button { font-size: 20px; padding: 10px 12px 14px }
   #library canvas { width: min(100%, 37vh); margin-bottom: 4px }

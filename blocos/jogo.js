@@ -10,6 +10,9 @@ let picked
 let attempt
 let view
 let kit
+let stageEnd
+let frame
+let spin = 0
 
 scene($('#logo'), 42, 70).brick({ x: 5, y: 5, z: 0, w: 2, d: 2, color: colors.Vermelho })
 
@@ -20,13 +23,14 @@ for (const item of models) {
   const canvas = document.createElement('canvas')
   canvas.width = 520
   canvas.height = 324
-  scene(canvas, item.scale, item.center).build(item.pages)
+  scene(canvas, item.scale, item.center, 0, 0, item.unit).build(item.pages)
   button.append(canvas, item.title, document.createElement('small'))
   button.onclick = () => openModel(item)
   $('#library div').append(button)
 }
 
 function showLibrary() {
+  stopRotors()
   $('main').hidden = $('#models').hidden = true
   $('#library').hidden = false
   for (const item of models) {
@@ -42,24 +46,29 @@ function openModel(item) {
   $('#book h2').textContent = item.title
   $('#library').hidden = true
   $('main').hidden = $('#models').hidden = false
-  kit = item.pages.filter((part, i, parts) => parts.findIndex(p => samePart(p, part)) === i)
-  kit = kit.map(({ w, d, color, axle, police, window }) => ({
-    w: Math.max(w, d), d: Math.min(w, d), color, axle, police, window
+  stageEnd = 0
+  goTo(item.step)
+}
+
+function prepareKit(start, end) {
+  stageEnd = end
+  kit = model.pages.slice(start, end).filter((part, i, parts) => parts.findIndex(p => samePart(p, part)) === i)
+  kit = kit.map(({ w, d, color, kind, h }) => ({
+    w: Math.max(w, d), d: Math.min(w, d), color, kind, h
   }))
   kit.sort((a, b) => a.w * a.d - b.w * b.d)
   $('#kit').replaceChildren(...kit.map(makeTile))
-  goTo(item.step)
 }
 
 function samePart(a, b) {
   const sameSize = (a.w === b.w && a.d === b.d) || (a.w === b.d && a.d === b.w)
-  return sameSize && a.color === b.color && a.axle === b.axle && a.police === b.police && a.window === b.window
+  return sameSize && a.color === b.color && a.kind === b.kind
 }
 
 function thumbnail(canvas, part, rotation = 0) {
   const { w, d } = turn({ x: 0, y: 0, ...part }, rotation)
-  const scale = Math.min(42, 145 / (.8*w + .6*d), 96 / (.3*w + .4*d + 1))
-  scene(canvas, scale, 56 + scale * .45, rotation).brick({ ...part, x: 6 - part.w/2, y: 6 - part.d/2, z: 0 })
+  const scale = Math.min(part.kind === 'fan' ? 29 : 42, 145 / (.8*w + .6*d), 96 / (.3*w + .4*d + part.h))
+  scene(canvas, scale, 56 + scale * .42 * part.h, rotation).brick({ ...part, x: 6 - part.w/2, y: 6 - part.d/2, z: 0 })
 }
 
 function makeTile(part) {
@@ -69,7 +78,7 @@ function makeTile(part) {
   canvas.height = 112
   button.append(canvas, part.w + '×' + part.d, document.createElement('span'))
   const colorName = Object.keys(colors).find(key => colors[key] === part.color)
-  button.title = colorName + ' ' + part.w + ' × ' + part.d + (part.axle ? ' com rodas' : '')
+  button.title = colorName + ' ' + part.w + ' × ' + part.d + (part.kind === 'axle' ? ' com rodas' : '')
   button.onclick = () => {
     picked = part
     attempt = null
@@ -82,7 +91,7 @@ function manual() {
   const { step, pages } = model
   const goal = pages[step]
   const scale = 470 / (9.2 + model.rise)
-  const page = scene($('#preview'), scale, 244 + scale * model.rise / 2, angle)
+  const page = scene($('#preview'), scale, 244 + scale * model.rise / 2, angle, 0, model.unit)
   page.brick(base)
   page.build(pages.slice(0, step))
   if (goal) page.brick(goal, false, true)
@@ -92,7 +101,7 @@ function manual() {
   $('#place').textContent = goal ? 'Conferir' : 'Montar de novo'
   kit.forEach((part, i) => {
     const button = $('#kit').children[i]
-    const count = pages.slice(step).filter(p => samePart(p, part)).length
+    const count = pages.slice(step, stageEnd).filter(p => samePart(p, part)).length
     const active = picked && samePart(picked, part)
     button.disabled = !count
     button.ariaPressed = !!active
@@ -114,7 +123,7 @@ function tryAt(rect) {
   let z = 0
   for (const p of model.pages.slice(0, model.step)) {
     if (rect.x < p.x + p.w && rect.x + rect.w > p.x &&
-        rect.y < p.y + p.d && rect.y + rect.d > p.y) z = Math.max(z, p.z + 1)
+        rect.y < p.y + p.d && rect.y + rect.d > p.y) z = Math.max(z, p.z + p.h)
   }
   attempt = { ...picked, x: rect.x, y: rect.y, z }
   update()
@@ -141,6 +150,10 @@ $('#move').querySelectorAll('button').forEach((button, i) => {
 })
 
 function goTo(page) {
+  stopRotors()
+  const start = model.stages ? Math.floor(Math.min(page, model.pages.length - 1) / 8) * 8 : 0
+  const end = model.stages ? start + 8 : model.pages.length
+  if (stageEnd !== end) prepareKit(start, end)
   model.step = page
   picked = attempt = null
   update()
@@ -168,15 +181,40 @@ $('#zoom').onclick = () => {
   $('#drawing').showModal()
 }
 
+function stopRotors() {
+  cancelAnimationFrame(frame)
+  frame = null
+  spin = 0
+  $('#spin').textContent = 'Ligar rotores'
+}
+
+$('#spin').onclick = () => {
+  if (frame) {
+    stopRotors()
+    draw()
+    return
+  }
+  $('#spin').textContent = 'Parar rotores'
+  const start = performance.now()
+  function animate(now) {
+    spin = (now - start) * .004
+    draw()
+    frame = requestAnimationFrame(animate)
+  }
+  frame = requestAnimationFrame(animate)
+}
+
 function draw() {
   if ($('main').hidden) return
   const rise = model.rise
   const ratio = window.devicePixelRatio
-  board.width = board.clientWidth * ratio
-  board.height = board.clientHeight * ratio
+  const width = Math.round(board.clientWidth * ratio)
+  const height = Math.round(board.clientHeight * ratio)
+  if (board.width !== width) board.width = width
+  if (board.height !== height) board.height = height
   const scale = Math.min(board.width / 17.4, (board.height - 110 * ratio) / (9.2 + rise))
   const center = (board.height - 24 * ratio + scale * rise) / 2
-  view = scene(board, scale, center, angle)
+  view = scene(board, scale, center, angle, spin, model.unit)
   view.brick(base)
   view.build(model.pages.slice(0, model.step))
   if (attempt) view.brick(attempt, true)
@@ -185,7 +223,9 @@ function draw() {
 function update() {
   const { step, pages } = model
   const finished = step === pages.length
-  $('#page').textContent = finished ? 'Parabéns!' : 'Página ' + (step + 1) + ' de ' + pages.length
+  const section = model.stages ? model.stages[Math.floor(step / 8)] + ' ·' : 'Página'
+  $('#page').textContent = finished ? 'Parabéns!' : section + ' ' + (step + 1) + ' de ' + pages.length
+  $('#spin').hidden = !finished || model.id !== 'helicopter'
   $('#task').textContent = pages[step]?.name ?? 'Montagem pronta!'
   $('#back').disabled = !step
   $('#progress').replaceChildren(...pages.map((_, i) => {
