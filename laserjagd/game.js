@@ -116,7 +116,7 @@ function wheel(x){
     dot(0,0,13,'#c0dafa',ink,5)
   })
 }
-function truck(x,y,k,shield){
+function truck(x,y,k){
   group(x,y,k,()=>{
     dot(0,59,189,'#15204499',null,0,18)
     group(0,Math.sin(time*16)*2,1,()=>{
@@ -143,8 +143,8 @@ function truck(x,y,k,shield){
     line([-208,-90,-208,-59],white,8)
     for(let i=0;i<3;i++)line([-172+i*20,-82,-177+i*20,-66],cyan,7)
     if(mode==='broken')line([-25,-150,-43,-127,-27,-124,-42,-108],white,6)
-    if(shield){
-      dot(0,-62,210,'#35eaff22',armor===1?'#ff4466':cyan,5,148)
+    if(held!==null){
+      dot(0,-62,210,'#35eaff22',cyan,5,148)
       c.shadowColor=cyan;c.shadowBlur=15
       line([-177,-170,-207,-117,-207,-35,-172,13],cyan,16)
       line([-177,-170,-207,-117,-207,-35,-172,13],white,6)
@@ -345,7 +345,8 @@ function toggle(){
   if(['win','title','next','broken'].includes(mode))return
   cancelCharge()
   paused=!paused
-  if(!paused)resize()
+  if(paused)render(0)
+  else resize()
   start.hidden=!paused
   start.textContent='▶ WEITER'
   pause.hidden=paused
@@ -420,7 +421,7 @@ function ninjaAttack(dt,dx,dy,tx,y){
   if(enemyAge<1)return
   if(aim===null)aim={x:pos,fromX:dx/W,fromY:dy/H}
   const x=aim.x*W,p=(enemyAge-1)/2
-  const danger=Math.abs(tx-x)<105*s
+  const danger=held===null&&Math.abs(tx-x)<105*s
   const color=danger?'#ff315e':'#51ff96'
   dot(x,y,105*s,'#ffffff33',color,6,42*s)
   label(danger?'AUSWEICHEN!':'SICHER!',Math.min(x,W-108),y-63*s,portrait?24:29,color,6)
@@ -484,7 +485,7 @@ function duel(dt,from,to){
       label(charge===1?'LOSLASSEN!':'LADEN …',W*.63,H*.32,portrait?28:38,yellow,8)
     }
   }else if(!shot&&hits===0){
-    label(isBoss||aim===null?'Tippen oder halten':'Ninja-Sternen ausweichen!',W*.5,H*.96,26,white,7)
+    label(isBoss||aim===null?'Tippen oder halten':'Halten für den Schild!',W*.5,H*.96,26,white,7)
   }
   if(!shot)return
   shot.elapsed+=dt
@@ -548,14 +549,14 @@ function render(dt){
   if(morph||mode==='boss')boss(dx,dy,s*(.95+hits*.06)*(morph?form:1))
   if(end){
     robot(W*.19,H*.90-218*k,k)
-    truck(tx,ty,s,false)
-  }else if(form===0)truck(tx,ty,s,!title&&!broken)
+    truck(tx,ty,s)
+  }else if(form===0)truck(tx,ty,s)
   else{
     const lift=Math.sin(form*Math.PI/2)
     const y=ty+(ry-ty)*lift
-    if(form<1)truck(tx,ty,s*(1-form),false)
+    if(form<1)truck(tx,ty,s*(1-form))
     group(tx,y,k*lift,()=>{
-      dot(0,55,187,'#35eaff22',cyan,5,212)
+      if(held!==null)dot(0,55,187,'#35eaff22',cyan,5,212)
       robot(0,0,1)
       for(const d of [-1,1])group(d*104,42, .62,()=>wheel(0))
       if(form<1)dot(0,55,170*Math.sin(form*Math.PI),'#ffff9188',yellow,6)
@@ -571,7 +572,7 @@ function render(dt){
   }else if(title||end){
     if(title){
       logo('LASER','JAGD')
-      label('Halten für Superlaser',W/2,H*(portrait?.665:.72),Math.max(18,22*s),white,7)
+      label('Halten: Schild + Superlaser',W/2,H*(portrait?.665:.72),Math.max(18,22*s),white,7)
     }else if(mode==='win')logo('SUPER,','PETER!')
     else logo(worlds[level].name,'GERETTET!')
   }else if(fighting()){
