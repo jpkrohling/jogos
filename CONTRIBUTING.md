@@ -10,6 +10,14 @@ Comece pela experiência de quem joga. Descreva o que a criança quer fazer, o q
 4. Faça as [revisões antes do commit](AGENTS.md#revisões-antes-do-commit).
 5. Na proposta de mudança, resuma o efeito para quem joga, os cenários testados e o que ficou sem testar. Para alterações visuais, inclua uma captura quando ela ajudar na revisão.
 
+## Mensagens de commit
+
+Todos os commits devem seguir o padrão Conventional Commits. Escreva a primeira linha no formato `tipo: descrição` ou `tipo(escopo): descrição`. O escopo é opcional e pode indicar o jogo ou a área afetada.
+
+- `feat(ninjatruck): adiciona uma pista de gelo`
+- `fix(laserjagd): cancela a carga do laser ao pausar`
+- `docs: documenta as skills de revisão antes do commit`
+
 ## Como adicionar um jogo
 
 1. Crie uma pasta com nome curto, em minúsculas e sem espaços. Inclua um `index.html` que funcione por HTTP e mantenha os recursos do jogo dentro da pasta.
