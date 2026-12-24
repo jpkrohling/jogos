@@ -11,6 +11,7 @@ export class Input {
     this.isMobile = 'ontouchstart' in window;
 
     window.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab' || (e.target.id === 'fullscreen' && ['Enter', 'Space'].includes(e.code))) return;
       this.keys[e.code] = true;
       e.preventDefault();
     });

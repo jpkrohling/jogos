@@ -203,12 +203,18 @@ canvas {
   box-shadow: 0 4px 15px rgba(255,159,10,0.2);
 }
 
-.touch-btn-pause {
+#fullscreen[hidden] { display: none; }
+#fullscreen, .touch-btn-pause {
   position: fixed;
-  top: 12px;
+  top: 60px;
   right: 12px;
   width: 42px;
   height: 42px;
+}
+#fullscreen { z-index: 11; }
+
+.touch-btn-pause {
+  right: 62px;
   font-size: 0.8rem;
   z-index: 5;
 }

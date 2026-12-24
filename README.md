@@ -8,6 +8,8 @@ Três jogos de navegador criados por crianças com a ajuda de agentes de program
 | [NinjaTruck](ninjatruck/) · português | Escolha um tema e evite que os inimigos parem o caminhão antes de acabar o tempo. Dirija com as setas, WASD ou o joystick na tela. Use Espaço para o turbo e E ou Shift para sacudir quando disponíveis. P pausa. |
 | [Gummibaerchens](gummibaerchens/) · português | Use as pistas visuais e clique ou toque em um ursinho doce para passar de sala. Três escolhas amargas na mesma sala custam uma vida. |
 
+Nos três jogos, use o botão de quatro cantos para entrar e sair da tela cheia. Ele aparece nos navegadores compatíveis. No Laserjagd, o navegador pode usar Esc para sair da tela cheia. Use **Ⅱ** para pausar sem sair.
+
 ## Como rodar
 
 Execute este comando com Python 3 na raiz do repositório.
