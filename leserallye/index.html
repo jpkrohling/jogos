@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="stil.css">
   <link rel="stylesheet" href="rennen.css">
   <script defer src="rennen.js"></script>
+  <script defer src="aufgaben.js"></script>
   <script defer src="spiel.js"></script>
 </head>
 <body>
@@ -15,7 +16,7 @@
       <header>
         <h1>Lese<span>Rallye</span></h1>
         <div class="score">
-          <span id="round"></span>
+          <button id="round" aria-haspopup="dialog" title="Stufe wählen"></button>
           <div id="stars"></div>
           <span class="bonus"><img src="blitz.svg" alt="Blitze"><span id="bolts">0</span></span>
         </div>
@@ -37,8 +38,8 @@
       <div class="delivery">
         <img src="drohne.svg" alt="Drohne">
         <div class="cargo">
-          <svg id="picture" viewBox="0 0 100 100" role="img"><use/></svg>
-          <button id="listen" aria-label="Wort vorlesen" hidden>
+          <svg id="picture" viewBox="0 0 100 100" role="img"></svg>
+          <button id="listen" aria-label="Antwort vorlesen" hidden>
             <svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9H7L12 5V19L7 15H3Z"/><path d="M16 9Q19 12 16 15M19 5Q26 12 19 19"/></svg>
           </button>
         </div>
@@ -67,13 +68,19 @@
       <button id="next" hidden></button>
     </section>
   </main>
-  <dialog aria-labelledby="how">
+  <dialog id="instructions" aria-labelledby="how">
     <h2 id="how">So geht’s</h2>
-    <p>Schau dir das Bild unter der Drohne an. Lies die drei Wörter laut. Welches Wort passt?</p>
-    <p>Tippe auf das Wort oder drücke 1, 2 oder 3. Für jedes richtige Wort bekommst du einen Stern!</p>
-    <p>Dann geht’s los! Tippe auf <b>Spring!</b> oder drücke die Leertaste. Spring über die Kisten und hol die Blitze für den Turbo. Dein Stern ist sicher!</p>
-    <p>Mit <b>Tipp</b> siehst du den Anfang des Wortes. Du kannst es so oft versuchen, wie du willst.</p>
+    <p>Schau dir das Bild unter der Drohne an. Lies alle drei Antworten laut. Was passt zum Bild?</p>
+    <p>Tippe auf die richtige Antwort oder drücke 1, 2 oder 3. Jede richtige Antwort bringt dir einen Stern und ein Rennen. Nach fünf Sternen geht’s zur nächsten Stufe.</p>
+    <p>Im Rennen tippst du auf <b>Spring!</b> oder drückst die Leertaste. Spring über die Kisten und hol die Blitze für den Turbo. Dein Stern ist sicher!</p>
+    <p>Nutze <b>Tipp</b> und versuche es so oft du willst. Oben bei <b>Stufe</b> kannst du eine neue Fahrt starten.</p>
     <form method="dialog"><button>Weiter</button></form>
+  </dialog>
+  <dialog id="levels" aria-labelledby="pick">
+    <h2 id="pick">Stufe wählen</h2>
+    <p>Du beginnst hier eine neue Fahrt ohne Sterne und Blitze.</p>
+    <div id="options"></div>
+    <form method="dialog"><button>Abbrechen</button></form>
   </dialog>
 </body>
 </html>

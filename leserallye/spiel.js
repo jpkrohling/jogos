@@ -1,28 +1,12 @@
-const rounds = [
-  ["Haus", "Ball", "Hut", "Bus", "Eis"],
-  ["Katze", "Ente", "Blume", "Sonne", "Apfel"],
-  ["Maus", "Baum", "Buch", "Fisch", "Tisch"],
-];
-
-const similar = {
-  Maus: ["Haus", "Mund"],
-  Baum: ["Raum", "Bauch"],
-  Buch: ["Tuch", "Busch"],
-  Fisch: ["Tisch", "Fuchs"],
-  Tisch: ["Fisch", "Tasche"],
-};
-
-const starts = {
-  Katze: "Kat", Ente: "En", Blume: "Blu", Sonne: "Son", Apfel: "Ap",
-  Maus: "Ma", Baum: "Ba", Buch: "Bu", Fisch: "Fi", Tisch: "Ti",
-};
 const message = document.querySelector("#message");
 const picture = document.querySelector("#picture");
 const hint = document.querySelector("#hint");
 const listen = document.querySelector("#listen");
 const words = document.querySelector("#words");
 const next = document.querySelector("#next");
-const dialog = document.querySelector("dialog");
+const dialog = document.querySelector("#instructions");
+const picker = document.querySelector("#levels");
+const round = document.querySelector("#round");
 const full = document.querySelector("#full");
 const speech = window.speechSynthesis;
 let voice;
@@ -32,26 +16,20 @@ let index;
 const review = new Set();
 let moving = false;
 
-function shuffle(items) {
-  const copy = items.slice();
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
+function startGame(number) {
+  review.clear();
+  bolts.textContent = 0;
+  startRound(number);
 }
 
 function startRound(number) {
   stage = number;
-  if (stage === 0) {
-    review.clear();
-    bolts.textContent = 0;
-  }
-  deck = shuffle(rounds[stage] ?? [...review]);
+  const level = levels[stage];
+  deck = level ? shuffle(level.create()).slice(0, 5) : shuffle([...review]);
   index = 0;
   score();
-  document.querySelector("#round").textContent = rounds[stage] ? `Runde ${stage + 1}/${rounds.length}` : "Übung";
-  showWord();
+  round.textContent = level ? `Stufe ${stage + 1}/${levels.length}` : "Übung";
+  showTask();
 }
 
 function score() {
@@ -67,18 +45,25 @@ function score() {
     </svg>`).join("");
 }
 
-function showPicture(name) {
-  picture.querySelector("use").setAttribute("href", "bilder.svg#" + name);
-  picture.setAttribute("aria-label", name);
+function showPicture({ picture: parts, answer, paint }) {
+  picture.replaceChildren();
+  picture.setAttribute("aria-label", answer);
+  picture.style.setProperty("--paint", paint ?? "");
+  for (const [id, x = 0, y = 0, size = 100] of parts) {
+    const item = document.createElementNS(picture.namespaceURI, "use");
+    item.setAttribute("href", "bilder.svg#" + id);
+    item.setAttribute("transform", `translate(${x} ${y}) scale(${size / 100})`);
+    picture.append(item);
+  }
 }
 
-function showWord() {
-  const word = deck[index];
-  const group = rounds.find(list => list.includes(word));
-  const others = similar[word] ?? shuffle(group.filter(item => item !== word)).slice(0, 2);
-  const choices = shuffle([word, ...others]);
-  showPicture(word);
-  message.textContent = "Welches Wort passt?";
+function showTask() {
+  const task = deck[index];
+  const choices = shuffle([task.answer, ...task.others]);
+  showPicture(task);
+  message.textContent = "Was passt zum Bild?";
+  words.className = task.answer.includes(".") ? "sentence" : task.answer.includes(" ") ? "phrase" : "";
+  round.disabled = false;
   hint.hidden = false;
   words.hidden = false;
   next.hidden = true;
@@ -92,16 +77,17 @@ function showWord() {
 
 function choose(button) {
   if (moving || words.hidden || button.disabled) return;
-  const word = deck[index];
-  if (button.textContent !== word) {
-    review.add(word);
+  const task = deck[index];
+  if (button.textContent !== task.answer) {
+    review.add(task);
     message.textContent = "Versuch’s noch mal!";
     button.className = "wrong";
     button.disabled = true;
     return;
   }
   moving = true;
-  message.textContent = `Richtig! ${word}`;
+  round.disabled = true;
+  message.textContent = `Richtig! ${task.answer}`;
   hint.hidden = true;
   listen.hidden = true;
   button.className = "right";
@@ -111,31 +97,31 @@ function choose(button) {
     words.hidden = true;
     race(() => {
       moving = false;
-      if (index < deck.length) showWord();
+      if (index < deck.length) showTask();
       else finishRound();
     });
   }, 500);
 }
 
 function finishRound() {
-  const more = stage + 1 < rounds.length;
-  const practice = stage + 1 === rounds.length && review.size > 0;
-  showPicture("Pokal");
+  const more = stage + 1 < levels.length;
+  const practice = stage + 1 === levels.length && review.size > 0;
+  round.disabled = false;
+  showPicture({ picture: [["Pokal"]], answer: "Pokal" });
   words.hidden = true;
-  message.textContent = more || practice ? "Runde geschafft!" : "Ziel erreicht!";
+  message.textContent = more || practice ? "Stufe geschafft!" : "Ziel erreicht!";
   next.hidden = false;
-  next.textContent = more ? "Nächste Runde" : practice ? "Noch mal üben" : "Noch mal spielen";
-  next.onclick = () => startRound(more || practice ? stage + 1 : 0);
+  next.textContent = more ? `Weiter · ${levels[stage + 1].title}` : practice ? "Noch mal üben" : "Noch mal spielen";
+  next.onclick = () => more || practice ? startRound(stage + 1) : startGame(0);
 }
 
 for (const button of words.children) button.onclick = () => choose(button);
 document.addEventListener("keydown", event => {
-  if (dialog.open || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (dialog.open || picker.open || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
   if (["1", "2", "3"].includes(event.key)) choose(words.children[event.key - 1]);
 });
 hint.onclick = () => {
-  const word = deck[index];
-  message.textContent = `Es beginnt mit ${starts[word] ?? word[0]}…`;
+  message.textContent = deck[index].tip;
 };
 document.querySelector("#help").onclick = () => dialog.showModal();
 if (document.fullscreenEnabled) {
@@ -159,11 +145,21 @@ if (speech) {
   speech.addEventListener("voiceschanged", findVoice);
   listen.onclick = () => {
     speech.cancel();
-    const sound = new SpeechSynthesisUtterance(deck[index]);
+    const sound = new SpeechSynthesisUtterance(deck[index].answer);
     sound.voice = voice;
     sound.lang = voice.lang;
     sound.rate = 0.8;
     speech.speak(sound);
   };
 }
-startRound(0);
+round.onclick = () => picker.showModal();
+levels.forEach((level, i) => {
+  const button = document.createElement("button");
+  button.textContent = `${i + 1}. ${level.title}`;
+  button.onclick = () => {
+    picker.close();
+    startGame(i);
+  };
+  document.querySelector("#options").append(button);
+});
+startGame(0);

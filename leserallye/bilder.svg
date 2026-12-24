@@ -15,12 +15,12 @@
     <path d="M50 15V31M13 55L33 43M67 43L87 55M40 64L32 80M60 64L68 80" fill="none" stroke-width="3"/>
   </g>
   <g id="Hut">
-    <ellipse cx="50" cy="70" rx="46" ry="15" fill="#cc711e"/>
-    <path fill="#ffcf44" d="M20 68L27 25Q29 15 41 20Q50 24 59 20Q71 15 73 25L80 68Q50 79 20 68Z"/>
+    <ellipse cx="50" cy="70" rx="46" ry="15" fill="var(--paint, #cc711e)"/>
+    <path fill="var(--paint, #ffcf44)" d="M20 68L27 25Q29 15 41 20Q50 24 59 20Q71 15 73 25L80 68Q50 79 20 68Z"/>
     <path fill="#ea4232" d="M22 51Q50 60 78 51L80 66Q50 76 20 66Z"/>
   </g>
   <g id="Bus">
-    <rect x="4" y="23" width="92" height="51" rx="10" fill="#ffbc18"/>
+    <rect x="4" y="23" width="92" height="51" rx="10" fill="var(--paint, #ffbc18)"/>
     <path fill="#8deafa" d="M5 33H21V51H5ZM29 33H46V51H29ZM54 33H69V51H54ZM78 33H95V51H78Z"/>
     <path d="M7 62H92" stroke="#dc4a22"/>
     <circle cx="24" cy="74" r="10" fill="#616983"/>
@@ -46,7 +46,7 @@
   </g>
   <g id="Blume">
     <path d="M50 55V95M50 89Q26 93 16 70Q44 67 50 89Q53 67 83 66Q75 91 50 89Z" fill="#72ca36"/>
-    <path fill="#ff6598" d="M37 20C35 -2 65 -2 63 20C88 9 98 38 76 44C94 65 67 81 56 59C49 84 19 70 30 50C4 50 6 16 37 20Z"/>
+    <path fill="var(--paint, #ff6598)" d="M37 20C35 -2 65 -2 63 20C88 9 98 38 76 44C94 65 67 81 56 59C49 84 19 70 30 50C4 50 6 16 37 20Z"/>
     <circle cx="50" cy="38" r="14" fill="#ffe330"/>
   </g>
   <g id="Sonne">
@@ -54,7 +54,7 @@
     <circle cx="50" cy="50" r="27" fill="#ffdf24" stroke="#ef8413"/>
   </g>
   <g id="Apfel">
-    <path fill="#f83734" d="M50 30C4 8 -4 66 29 90Q37 95 50 89Q63 95 71 90C104 66 96 8 50 30Z"/>
+    <path fill="var(--paint, #f83734)" d="M50 30C4 8 -4 66 29 90Q37 95 50 89Q63 95 71 90C104 66 96 8 50 30Z"/>
     <path d="M50 32Q53 18 42 7" fill="none" stroke-width="6"/>
     <path d="M52 22Q54 3 81 6Q78 23 52 22Z" fill="#6dd132"/>
     <path d="M26 51Q26 41 35 40" fill="none" stroke="white" stroke-width="7"/>
@@ -76,8 +76,8 @@
     <path fill="none" d="M19 30L39 35M19 43L39 48M61 35L81 30M61 48L81 43" stroke="#b48149" stroke-width="3"/>
   </g>
   <g id="Fisch">
-    <path fill="#ff9224" d="M25 49Q44 29 31 16Q57 11 67 31C40 95 84 87 28 79Z"/>
-    <path fill="#ffb629" d="M26 40L5 24V76L26 60Q69 96 96 50Q69 4 26 40Z"/>
+    <path fill="var(--paint, #ff9224)" d="M25 49Q44 29 31 16Q57 11 67 31C40 95 84 87 28 79Z"/>
+    <path fill="var(--paint, #ffb629)" d="M26 40L5 24V76L26 60Q69 96 96 50Q69 4 26 40Z"/>
     <path d="M63 27Q45 50 63 73" fill="none"/>
     <circle cx="73" cy="45" r="4"/>
   </g>
