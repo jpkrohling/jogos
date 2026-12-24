@@ -1,15 +1,16 @@
 # Jogos
 
-Quatro jogos de navegador criados por crianças com a ajuda de agentes de programação. O [catálogo](index.html) reúne os jogos por idade. Cada um tem suas próprias regras, controles e identidade visual.
+Cinco jogos de navegador criados por crianças com a ajuda de agentes de programação. O [catálogo](index.html) reúne os jogos por idade. Cada um tem suas próprias regras, controles e identidade visual.
 
 | Jogo | Como jogar |
 | --- | --- |
 | [Laserjagd](laserjagd/) · alemão | Aperte **LOS!** e enfrente ninjas em drones e chefes. Saia da mira vermelha para desviar das estrelas. Se três estrelas atingirem o caminhão, use **NOCH MAL!** para repetir o mundo. Mova o caminhão com o ponteiro ou as setas laterais. Clique, toque ou use Espaço para atirar. Segure até **LOSLASSEN!** e solte para o superlaser. Esc pausa. |
 | [NinjaTruck](ninjatruck/) · português | Escolha um tema e evite que os inimigos parem o caminhão antes de acabar o tempo. Dirija com as setas, WASD ou o joystick na tela. Use Espaço para o turbo e E ou Shift para sacudir quando disponíveis. P pausa. |
+| [Corrida de Drones](drones/) · português | Escolha um drone e aperte **Correr!**. Ele voa sozinho. Toque em **Turbo!** ou aperte Espaço quando o botão acender. O primeiro a tocar a linha quadriculada vence e todos param juntos. Use **Ⅱ** ou P para pausar. |
 | [Gummibaerchens](gummibaerchens/) · português | Use as pistas visuais e clique ou toque em um ursinho doce para passar de sala. Três escolhas amargas na mesma sala custam uma vida. |
 | [Bloca!](blocos/) · português | Escolha **Casa** ou **Carro de polícia**. Toque no desenho para ampliar. Escolha na bandeja a peça destacada, gire se necessário e toque na bancada onde deve ficar o centro dela. Ajuste um pino por vez com as setas diagonais e use **Conferir**. Se errar, siga a pista e tente de novo. Use **‹** para voltar uma página e **Girar vista** para ver outro lado. Volte a **Modelos** para trocar de manual. Cada montagem mantém as páginas concluídas até você recarregar o jogo. |
 
-Nos quatro jogos, use o botão de quatro cantos para entrar e sair da tela cheia. Ele aparece nos navegadores compatíveis. No Laserjagd, o navegador pode usar Esc para sair da tela cheia. Use **Ⅱ** para pausar sem sair.
+Nos cinco jogos, use o botão de quatro cantos para entrar e sair da tela cheia. Ele aparece nos navegadores compatíveis. No Laserjagd, o navegador pode usar Esc para sair da tela cheia. Use **Ⅱ** para pausar sem sair.
 
 ## Como rodar
 

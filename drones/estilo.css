@@ -1,0 +1,270 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  --azul: #122d55;
+  --ouro: #ffda30;
+  --botao: clamp(42px, 7vmin, 62px);
+  --borda: clamp(3px, .5vmin, 5px);
+  color: var(--azul);
+  font: 900 16px "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body {
+  margin: 0;
+  background: #54ceff url(ceu.svg) center / max(100%, 80vh) 100% no-repeat;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+button {
+  background: white;
+  color: inherit;
+  font: inherit;
+  padding: .5em 1em;
+  border: var(--borda) solid var(--azul);
+  border-radius: 4em;
+  box-shadow: 0 .18em var(--azul), 0 .35em .3em #15599b40;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 4px solid #d61272; outline-offset: 6px }
+@media (hover: hover) {
+  button:enabled:hover { filter: brightness(1.06); translate: 0 -3px }
+}
+button:enabled:active { translate: 0 3px; box-shadow: none }
+.redondo {
+  display: grid;
+  place-items: center;
+  width: var(--botao);
+  height: var(--botao);
+  padding: 0;
+  box-shadow: inset 0 -5px #bde8ff, 0 3px var(--azul);
+}
+.redondo svg { width: 58%; stroke: currentColor; fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round }
+#som, #tela { position: absolute; top: 2.4vmin; z-index: 3 }
+#som { left: 2.4vmin }
+#tela { right: 2.4vmin }
+.principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .38em;
+  padding: .34em 1.24em .44em;
+  background: linear-gradient(#fff68b 2%, #ffdf2d 40%, #ffbe18);
+  font: 1000 clamp(1.55rem, 5vmin, 3.2rem)/1.1 "Arial Black", system-ui, sans-serif;
+  letter-spacing: -.045em;
+  box-shadow: inset 0 -.16em #f58b15, inset 0 .1em #fffbd3, 0 .13em var(--azul), 0 .27em .3em #15599b55;
+}
+.principal svg { width: .87em; fill: currentColor; stroke: currentColor; stroke-width: 4; stroke-linejoin: round }
+h1, h2, p { margin: 0 }
+h2, .nome, #posicao {
+  font-size: clamp(1.45rem, 4.3vmin, 2.8rem);
+  letter-spacing: -.035em;
+  color: white;
+  -webkit-text-stroke: .18em var(--azul);
+  paint-order: stroke fill;
+  text-shadow: 0 .12em var(--azul);
+}
+p { font-size: clamp(.95rem, 2.35vmin, 1.3rem); text-shadow: 0 1px 2px white }
+section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#inicio { padding: 3vmin 0; gap: 3.4vmin }
+h1 { width: min(74vw, 88vh, 830px) }
+h1 svg { display: block; width: 100%; overflow: visible }
+text {
+  text-anchor: middle;
+  font: 1000 112px "Arial Black", system-ui, sans-serif;
+  letter-spacing: -5px;
+  fill: white;
+  stroke: var(--azul);
+  stroke-linejoin: round;
+  stroke-width: 17px;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 8px var(--azul));
+}
+text + text { fill: var(--ouro) }
+#equipe {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.8vmin;
+  width: min(93vw, 124vh, 1200px);
+  margin: .7vmin 0 2vmin;
+}
+.escolha {
+  position: relative;
+  padding: 6% 3% 7%;
+  border-color: transparent;
+  box-shadow: none;
+  background: transparent;
+  border-radius: 28%;
+}
+.escolha[aria-pressed=true] {
+  background: #ffffff52;
+  border-color: white;
+  box-shadow: 0 0 0 var(--borda) var(--azul), 0 8px 0 var(--azul);
+}
+.escolha[aria-pressed=true]::after {
+  content: "✓";
+  color: var(--azul);
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: -3%;
+  top: -9%;
+  font: 1000 clamp(1rem, 3.3vmin, 2rem) system-ui, sans-serif;
+  width: 1.38em;
+  height: 1.38em;
+  background: var(--ouro);
+  border: var(--borda) solid var(--azul);
+  border-radius: 50%;
+}
+.robo { width: 100%; display: block; overflow: visible }
+.nome { display: inline-block; font-size: clamp(1.15rem, 3.2vmin, 2rem); margin-top: 2% }
+.escolha .robo { animation: voar 2.6s ease-in-out infinite alternate }
+.escolha:nth-child(even) .robo { animation-delay: -2.2s }
+@keyframes voar {
+  from { transform: translateY(3%) rotate(-5deg) }
+  to { transform: translateY(-4%) rotate(5deg) }
+}
+@media (max-aspect-ratio: 4/5) {
+  body { background-size: 169vw 100% }
+  #inicio { padding-top: calc(var(--botao) + 4vmin); gap: 2.4vmin }
+  #equipe { grid-template-columns: repeat(2, 1fr); width: min(84vw, 54vh); gap: 2.6vmin }
+  h1 { width: min(92vw, 58vh) }
+  .escolha { padding: 4% 5% 6% }
+  #inicio p { max-width: 96vw }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  #inicio { padding: 1vh 0; gap: 2vh }
+  h1 { width: 72vh }
+  #equipe { width: min(93vw, 119vh) }
+  h2 { font-size: 5vh }
+  .nome { font-size: 4vh }
+  .principal { font-size: 5.4vh }
+  p { font-size: 3.6vh }
+}
+
+#corrida { justify-content: space-between; padding: 2.4vmin 0 3.5vmin; gap: 2vh; overflow: hidden }
+#placar, #final, #comandos { display: flex; align-items: center; justify-content: center; gap: 2.4vmin }
+#placar { height: var(--botao) }
+#pista {
+  --largura: min(28vw, 20vh, 230px);
+  flex: 1;
+  width: 100%;
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  background: #3baff53b;
+  border-block: 3px solid #fff9;
+}
+#linha {
+  position: absolute;
+  right: 4%;
+  height: 100%;
+  width: 4vmin;
+  background: repeating-conic-gradient(white 0 25%, var(--azul) 0 50%) 0 0 / 4vmin 4vmin;
+  outline: 3px solid white;
+}
+#vento { position: absolute; inset: 0; overflow: hidden }
+#vento i {
+  position: absolute;
+  left: 100%;
+  width: 9vw;
+  height: 3px;
+  border-radius: 3px;
+  background: #fff9;
+  animation: passar linear infinite;
+}
+@keyframes passar { to { transform: translateX(-110vw) } }
+body:has(dialog[open]) #vento i, #corrida:has(#final:not([hidden])) #vento i { animation-play-state: paused }
+.faixa {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 3%;
+  width: calc(93% - 4vmin - var(--largura));
+  min-height: 0;
+}
+.faixa + .faixa::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -3vw;
+  width: 100vw;
+  border-top: 2px dashed #fffa;
+}
+.piloto { position: absolute; width: var(--largura) }
+.piloto::before {
+  content: "";
+  position: absolute;
+  top: 36%;
+  right: 68%;
+  width: 180%;
+  height: 22%;
+  background: linear-gradient(90deg, transparent, currentColor);
+  clip-path: polygon(0 0,100% 0,100% 100%,20% 100%,70% 66%);
+}
+.piloto .robo { transform: rotate(7deg) }
+.eu::after, .campeao::after {
+  content: "Você";
+  position: absolute;
+  top: -4%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--azul);
+  font-size: clamp(.68rem, 2vmin, 1.2rem);
+  border: 2px solid;
+  border-radius: 1em;
+  background: var(--ouro);
+  padding: 0 .56em;
+  white-space: nowrap;
+}
+.campeao::after { content: "★ 1º"; background: white }
+.impulso .robo { filter: drop-shadow(0 0 7px white) drop-shadow(0 0 10px gold) }
+.impulso::before { background: linear-gradient(90deg, transparent, #ffae00, #fff538, white) }
+#contagem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: 1000 22vmin "Arial Black", system-ui, sans-serif;
+  color: var(--ouro);
+  -webkit-text-stroke: .1em var(--azul);
+  paint-order: stroke fill;
+  text-shadow: 0 .07em var(--azul);
+  white-space: nowrap;
+}
+#comandos { flex-direction: column }
+#turbo { overflow: hidden; position: relative; isolation: isolate; min-width: 7em }
+#turbo:disabled { background: #d3ecf7; box-shadow: inset 0 -.16em #779bc5, 0 .13em var(--azul); cursor: default }
+#turbo:disabled::before { content: ""; position: absolute; inset: 0; background: var(--ouro); width: var(--carga, 0%); z-index: -1 }
+#final { flex-wrap: wrap; padding-inline: 5px }
+#final h2 { width: 100% }
+#final .principal { font-size: clamp(1.15rem, 4.4vmin, 2.5rem) }
+#trocar { font-size: clamp(.9rem, 2.6vmin, 1.5rem) }
+dialog {
+  color: inherit;
+  background: #51cfff;
+  padding: 2em;
+  border: 5px solid;
+  border-radius: 2em;
+}
+dialog::backdrop { background: #122d558c }
+dialog button { display: block; margin: 1.2em auto 0 }
+@media (max-height: 530px) and (orientation: landscape) {
+  #comandos { flex-direction: row }
+  #final h2 { width: auto }
+  #pista { --largura: 19vh }
+}
+@media (prefers-reduced-motion: reduce) {
+  .escolha .robo { animation: none }
+  #vento { display: none }
+}

@@ -5,7 +5,7 @@ Antes de editar, rode `git fetch origin main`, `git rev-list --left-right --coun
 ## Escolha o escopo
 
 - Catálogo em português do Brasil → `index.html`, `catalogo.css` e capas PNG na raiz.
-- Jogo → leia o guia de cada jogo afetado antes de editar. [Laserjagd](laserjagd/AGENTS.md), [NinjaTruck](ninjatruck/AGENTS.md), [Gummibaerchens](gummibaerchens/AGENTS.md) ou [Bloca!](blocos/AGENTS.md).
+- Jogo → leia o guia de cada jogo afetado antes de editar. [Laserjagd](laserjagd/AGENTS.md), [NinjaTruck](ninjatruck/AGENTS.md), [Corrida de Drones](drones/AGENTS.md), [Gummibaerchens](gummibaerchens/AGENTS.md) ou [Bloca!](blocos/AGENTS.md).
 - Jogo novo → siga [Como adicionar um jogo](CONTRIBUTING.md#como-adicionar-um-jogo).
 
 Cada pasta funciona sozinha. Use caminhos relativos, inclusive em imports e CSS, para que o site funcione em subdiretórios. Preserve `.nojekyll`. Evite criar dependências entre jogos ou exigir compilação.

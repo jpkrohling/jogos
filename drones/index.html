@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corrida de Drones</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="jogo.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <linearGradient id="brilho" x2="0" y2="1">
+        <stop stop-color="white" stop-opacity=".85"/>
+        <stop offset=".33" stop-color="white" stop-opacity="0"/>
+        <stop offset=".62" stop-color="#381183" stop-opacity="0"/>
+        <stop offset="1" stop-color="#381183" stop-opacity=".5"/>
+      </linearGradient>
+      <linearGradient id="vidro" x2=".2" y2="1">
+        <stop stop-color="#325487"/><stop offset=".52" stop-color="#10234c"/><stop offset="1" stop-color="#080f2b"/>
+      </linearGradient>
+      <path id="casco" d="M56 78Q60 39 111 39H129Q180 39 184 78Q191 127 120 127Q49 127 56 78Z"/>
+      <g id="motor" stroke="#132d56" stroke-width="5" stroke-linejoin="round">
+        <path fill="#5572a3" d="M36 58L81 72L70 94L30 71Z"/>
+        <path fill="currentColor" d="M21 45Q39 35 58 45L54 69Q51 81 30 75Q21 72 21 45Z"/>
+        <path fill="url(#brilho)" stroke="none" d="M23 45H56L52 69Q41 79 27 70Z"/>
+        <path fill="#243d6e" d="M31 48V29H48V48Q39 54 31 48"/>
+        <g transform="translate(40 29) rotate(6)">
+          <ellipse rx="39" ry="10" stroke="white" stroke-width="2" fill="#edffff" opacity=".7"/>
+          <path fill="#17345f" stroke="none" d="M-39 0Q-39 -8 0 -3Q37 -7 39 0Q40 7 0 3Q-38 7 -39 0"/>
+          <circle r="8" fill="currentColor" stroke-width="4"/>
+          <path d="M-36 -10Q-23 -17 0 -15M18 14L30 11" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g id="drone" stroke="#132d56" stroke-width="5">
+        <use href="#motor"/>
+        <use href="#motor" transform="translate(240 0) scale(-1 1)"/>
+        <path d="M88 115L77 137H65M152 115L163 137H175" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <use href="#casco" fill="currentColor"/>
+        <use href="#casco" fill="url(#brilho)"/>
+        <path d="M76 58Q90 47 108 48" stroke="white" stroke-width="5" stroke-linecap="round" opacity=".9" fill="none"/>
+        <rect x="69" y="65" width="102" height="49" rx="24" fill="url(#vidro)"/>
+        <path fill="#fff" opacity=".17" stroke="none" d="M74 89Q74 67 100 68H148Q158 68 164 78Q112 73 74 94"/>
+        <g fill="#88ffff" stroke="none">
+          <rect x="88" y="77" width="12" height="21" rx="6"/>
+          <rect x="140" y="77" width="12" height="21" rx="6"/>
+        </g>
+        <path d="M112 94Q120 103 128 94" stroke="#88ffff" fill="none" stroke-linecap="round" stroke-width="4"/>
+        <path d="M85 101H94M146 101H155" stroke="#ff7998" stroke-linecap="round" stroke-width="3"/>
+      </g>
+      <pattern id="xadrez" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+        <rect width="44" height="44" fill="white"/>
+        <path fill="#122d55" d="M0 0H22V22H0ZM22 22H44V44H22Z"/>
+      </pattern>
+      <g id="bandeira" stroke="#122d55" stroke-linejoin="round">
+        <path stroke-width="10" stroke-linecap="round" d="M18 22L118 162"/>
+        <path fill="url(#xadrez)" stroke-width="6" d="M25 31C57 35 62 -2 117 11L159 76C110 64 105 102 73 98Z"/>
+        <circle cx="18" cy="21" r="8" fill="#ffda40" stroke-width="5"/>
+      </g>
+      <path id="raio" d="M14 1L3 14H11L9 23L21 9H13Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </defs>
+  </svg>
+
+  <button id="som" class="redondo" aria-label="Desligar som">
+    <svg viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z" fill="currentColor"/><path id="ondas" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>
+  </button>
+  <button id="tela" class="redondo" aria-label="Entrar em tela cheia" hidden>
+    <svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>
+  </button>
+  <main>
+    <section id="inicio">
+      <h1 aria-label="Corrida de Drones">
+        <svg viewBox="0 0 740 245" aria-hidden="true">
+          <g transform="rotate(-4 370 123)">
+            <use href="#bandeira" x="4" y="29"/>
+            <use href="#bandeira" transform="translate(736 29) scale(-1 1)"/>
+            <g transform="skewX(-10)">
+              <text x="390" y="110" textLength="500" lengthAdjust="spacingAndGlyphs">CORRIDA</text>
+              <text x="402" y="205" textLength="632" lengthAdjust="spacingAndGlyphs" fill="#ffda30">DE DRONES</text>
+            </g>
+          </g>
+        </svg>
+      </h1>
+      <h2>Escolha seu drone</h2>
+      <div id="equipe" role="group" aria-label="Drones"></div>
+      <button id="largada" class="principal"><svg viewBox="0 0 24 24"><path d="M5 3V21L21 12Z"/></svg>Correr!</button>
+      <p>Quem tocar a linha primeiro vence!</p>
+    </section>
+    <section id="corrida" tabindex="-1" hidden>
+      <div id="placar">
+        <strong id="posicao"></strong>
+        <button id="pausa" class="redondo" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="5"/></svg></button>
+      </div>
+      <div id="pista">
+        <div id="vento"></div>
+        <div id="linha"></div>
+        <strong id="contagem" role="status"></strong>
+      </div>
+      <div id="comandos">
+        <button id="turbo" class="principal"><svg viewBox="0 0 24 24"><use href="#raio"/></svg>Turbo!</button>
+        <p>Toque ou aperte Espaço quando acender!</p>
+      </div>
+      <div id="final" hidden>
+        <h2 role="status"></h2>
+        <button class="principal" id="repetir">De novo!</button>
+        <button id="trocar">Trocar drone</button>
+      </div>
+    </section>
+    <dialog aria-labelledby="titulo">
+      <h2 id="titulo">Pausa</h2>
+      <button class="principal" id="voltar">Continuar</button>
+      <button id="sair">Trocar drone</button>
+    </dialog>
+  </main>
+</body>
+</html>

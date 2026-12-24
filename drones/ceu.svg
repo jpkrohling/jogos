@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <style>
+    @media (max-aspect-ratio: 1/1) {
+      #ilhas { transform: translate(315px, 250px) scale(.61, .65) }
+    }
+  </style>
+  <defs>
+    <linearGradient id="ceu" x2="0" y2="1">
+      <stop stop-color="#1488f8"/><stop offset=".56" stop-color="#5cdcff"/><stop offset=".86" stop-color="#fff5c3"/>
+    </linearGradient>
+    <linearGradient id="nuvem" x2=".15" y2="1">
+      <stop offset=".22" stop-color="white"/><stop offset=".8" stop-color="#d2f3ff"/><stop offset="1" stop-color="#a1dcff"/>
+    </linearGradient>
+    <linearGradient id="rocha" x2=".3" y2="1">
+      <stop stop-color="#67408f"/><stop offset=".56" stop-color="#986198"/><stop offset="1" stop-color="#4f55a1"/>
+    </linearGradient>
+    <linearGradient id="agua" x2="0" y2="1">
+      <stop stop-color="#00b4f9"/><stop offset=".6" stop-color="#80faff"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <g id="fofa">
+      <path fill="url(#nuvem)" d="M0 121Q2 90 43 90Q54 40 104 56C127 -18 246 -26 253 68Q303 48 314 93Q355 79 375 123Q264 160 0 121Z"/>
+      <path fill="white" d="M41 94Q59 50 108 69C136 -3 242 2 253 68C245 -25 127 -18 104 56Q54 40 41 94"/>
+    </g>
+    <g id="pinheiro">
+      <path stroke="#794578" stroke-width="8" d="M0 0V-54"/>
+      <path fill="#008d91" d="M-23 -20L0 -84L23 -20Q0 -11 -23 -20"/>
+      <path fill="#00ce8e" d="M-23 -20L0 -84L6 -34Z"/>
+      <path fill="#96f55a" d="M-15 -42L0 -84L4 -57Z"/>
+    </g>
+    <g id="ilha">
+      <path fill="url(#rocha)" d="M-9 10L45 112L63 116L86 167L104 153L132 211L156 202L198 134L223 127L268 37Z"/>
+      <path fill="#ca7f86" d="M256 33L223 127L198 134L183 165L196 80L214 67L222 110Z"/>
+      <path fill="#633e84" d="M13 44L45 112L63 116L46 66L84 77L87 161L111 95L131 154L133 207L104 153L86 167L63 116Z"/>
+      <use href="#pinheiro" transform="translate(52 6) scale(1.34)"/>
+      <use href="#pinheiro" transform="translate(92 3) scale(.8)"/>
+      <use href="#pinheiro" transform="translate(212 5) scale(1.14)"/>
+      <path fill="#03957c" d="M-18 2Q110 -45 276 4Q291 43 253 48Q237 73 202 57Q188 78 151 64L124 74L97 59Q60 76 46 49Q-16 51 -18 2"/>
+      <ellipse cx="129" cy="8" rx="151" ry="38" fill="#68dc4d"/>
+      <ellipse cx="132" cy="3" rx="146" ry="29" fill="#c6f457"/>
+      <path fill="#77db42" d="M-3 5Q24 -22 91 -14L55 -6L106 1Q39 0 25 14ZM183 10L225 -12L247 -8L223 0L260 5Z"/>
+      <path fill="url(#agua)" d="M129 -21C86 5 197 -6 187 44L197 256H117L126 47C135 24 96 14 104 0Q105 -12 129 -21"/>
+      <path fill="#e1ffff" d="M122 -5C118 17 194 -1 181 94L176 45Q173 20 149 18Q114 12 122 -5M135 37L133 176L142 49Z"/>
+      <path fill="#fff" d="M126 45Q129 30 147 35Q158 24 167 38Q189 29 188 52Q178 41 169 51Q151 39 146 49Q136 40 126 45"/>
+      <g transform="translate(169 -12) rotate(6)">
+        <path stroke="#67408f" stroke-width="6" d="M0 0V-94"/>
+        <path fill="#ff4654" d="M0 -92Q54 -110 93 -76L64 -74L76 -53Q37 -77 0 -60Z"/>
+        <path fill="white" d="M20 -96H32V-65H20Z"/>
+        <circle cy="-96" r="6" fill="#ffd532"/>
+      </g>
+    </g>
+    <path id="etoile" d="M0 -19Q2 -2 14 0Q2 2 0 19Q-2 2 -14 0Q-2 -2 0 -19" fill="white"/>
+  </defs>
+  <path fill="url(#ceu)" d="M0 0H1600V900H0Z"/>
+  <path fill="#fff" opacity=".08" d="M800 430L20 0H420ZM800 430L620 0H840ZM800 430L1140 0H1490ZM800 430L1600 143V263ZM800 430L0 168V305ZM800 430L1600 526V730ZM800 430L0 512V687Z"/>
+  <g opacity=".56">
+    <use href="#fofa" transform="translate(228 129) scale(.48)"/>
+    <use href="#fofa" transform="translate(1157 210) scale(.38)"/>
+    <use href="#fofa" transform="translate(352 582) scale(.91)"/>
+    <use href="#fofa" transform="translate(839 569) scale(1.28)"/>
+  </g>
+  <use href="#fofa" transform="translate(-299 176) scale(1.55)"/>
+  <use href="#fofa" transform="translate(1322 65) scale(1.6)"/>
+  <path fill="#82d8ed" d="M0 700L233 650Q284 636 347 743Q403 670 483 737Q603 690 663 790Q828 707 936 795Q1020 694 1157 724Q1205 591 1342 643L1600 640V900H0"/>
+  <use href="#fofa" transform="translate(-115 430) scale(1.7)"/>
+  <use href="#fofa" transform="translate(1090 406) scale(1.9)"/>
+  <use href="#fofa" transform="translate(250 705) scale(1.6)"/>
+  <use href="#fofa" transform="translate(774 690) scale(1.8)"/>
+  <g id="ilhas">
+    <use href="#ilha" transform="translate(-100 604) scale(1.15)"/>
+    <use href="#ilha" transform="translate(1660 547) scale(-1 1)"/>
+  </g>
+  <use href="#ilha" transform="translate(1150 703) scale(.47)"/>
+  <use href="#fofa" transform="translate(-255 697) scale(2.4)"/>
+  <use href="#fofa" transform="translate(1230 682) scale(2.3)"/>
+  <use href="#fofa" transform="translate(179 827) scale(1.85)"/>
+  <use href="#fofa" transform="translate(874 827) scale(2.1)"/>
+  <use href="#etoile" x="309" y="310"/>
+  <use href="#etoile" x="1257" y="133"/>
+  <use href="#etoile" transform="translate(359 101) scale(.68)"/>
+  <use href="#etoile" transform="translate(1165 296) scale(.64)"/>
+  <use href="#etoile" transform="translate(210 111) scale(.4)"/>
+  <use href="#etoile" transform="translate(1399 325) scale(.66)"/>
+</svg>

@@ -28,6 +28,7 @@ main, section {
 }
 main {
   max-width: 1240px;
+  align-items: start;
   margin: auto;
   padding: 0 24px 48px;
 }
