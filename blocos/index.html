@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloca! • Oficina de blocos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1><canvas id="logo" width="128" height="100"></canvas>Bloca!</h1>
+    <nav>
+      <button id="free">Caixa livre</button>
+      <button id="models">Modelos</button>
+    </nav>
+    <button id="full" aria-label="Tela cheia" title="Tela cheia" hidden>⛶</button>
+  </header>
+  <main>
+    <section id="stage" aria-label="Bancada">
+      <canvas id="board" aria-label="Bancada de montagem" aria-describedby="hint"></canvas>
+      <div class="camera">
+        <button id="left" title="Girar bancada à esquerda" aria-label="Girar bancada à esquerda">↶</button>
+        <span>Girar vista</span>
+        <button id="right" title="Girar bancada à direita" aria-label="Girar bancada à direita">↷</button>
+      </div>
+      <div id="move" hidden>
+        <button aria-label="Mover para cima e esquerda">↖</button>
+        <button aria-label="Mover para cima e direita">↗</button>
+        <button aria-label="Mover para baixo e esquerda">↙</button>
+        <button aria-label="Mover para baixo e direita">↘</button>
+      </div>
+      <output id="hint"></output>
+    </section>
+    <aside id="book">
+      <h2>Carro de polícia</h2>
+      <button id="zoom" aria-label="Ampliar desenho da página"><canvas id="preview" width="696" height="488"></canvas></button>
+      <div id="progress"></div>
+      <div aria-live="polite">
+        <small id="page"></small>
+        <h3 id="task"></h3>
+      </div>
+      <div id="kit"></div>
+      <div class="actions">
+        <button id="back" aria-label="Voltar uma página">‹</button>
+        <button id="turn">⟳ Girar peça</button>
+        <button id="place" class="yellow">Conferir</button>
+      </div>
+    </aside>
+    <aside id="box" hidden>
+      <h2>Caixa de peças</h2>
+      <div id="colors"></div>
+      <div id="pieces"></div>
+      <div class="actions">
+        <button id="rotate">⟳ Girar peça</button>
+        <button id="undo">Desfazer</button>
+        <button id="clear">Limpar</button>
+      </div>
+    </aside>
+  </main>
+  <dialog id="drawing">
+    <form method="dialog">
+      <button aria-label="Fechar" class="close">×</button>
+      <h2>Veja onde encaixar</h2>
+      <canvas width="696" height="488"></canvas>
+    </form>
+  </dialog>
+  <dialog id="library">
+    <form method="dialog">
+      <button aria-label="Fechar" class="close">×</button>
+      <h2>Modelos</h2>
+      <button id="car"><canvas width="520" height="324"></canvas>Carro de polícia<small></small></button>
+    </form>
+  </dialog>
+  <script type="module" src="jogo.js"></script>
+</body>
+</html>
