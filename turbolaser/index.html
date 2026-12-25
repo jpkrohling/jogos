@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Turbo Laser</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="pista.js"></script>
+  <script defer src="jogo.js"></script>
+</head>
+<body>
+  <canvas aria-label="Pista de corrida ao pôr do sol"></canvas>
+  <nav>
+    <button id="pause" aria-label="Pausar" hidden>
+      <svg viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke-width="5"/></svg>
+    </button>
+    <button id="sound" aria-label="Som" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path id="mute" d="M16 9l6 6m-6 0 6-6"/></svg>
+    </button>
+    <button id="full" aria-label="Tela cheia" hidden>
+      <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+    </button>
+  </nav>
+  <section id="race" hidden>
+    <div id="position"></div>
+    <div id="progress"><div></div></div>
+    <div id="targets"></div>
+    <div id="alert" hidden>Ative o escudo!</div>
+    <button id="shield" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M12 2L3 5q0 13 9 17 9-4 9-17Z"/><path d="M12 6l-5 2q0 6 5 10Z" fill="currentColor" stroke="none"/></svg>
+      <span>Escudo</span>
+    </button>
+  </section>
+  <main>
+    <h1><img src="logo.svg" alt="Turbo Laser"></h1>
+    <h2 hidden></h2>
+    <div id="actions">
+      <button id="go">Correr!</button>
+      <p>Toque nos 12 rivais para eliminá-los.<br>Use o escudo para bloquear um tiro.</p>
+    </div>
+  </main>
+</body>
+</html>

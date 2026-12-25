@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 728 128">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".46" stop-color="#c5fcff"/>
+      <stop offset=".47" stop-color="#17b8ff"/><stop offset="1" stop-color="#56ffff"/>
+    </linearGradient>
+    <linearGradient id="fire" x2="0" y2="1">
+      <stop stop-color="#fff989"/><stop offset=".46" stop-color="#ffce2a"/>
+      <stop offset=".47" stop-color="#ff7631"/><stop offset="1" stop-color="#ff3087"/>
+    </linearGradient>
+    <g id="type" fill-rule="evenodd">
+      <path fill="url(#ice)" d="M0 0h62v21H42v67H19V21H0Z
+        M67 0h22v67h15V0h22v74l-14 14H81L67 74Z
+        M133 0h47l12 12v34l-10 10 14 32h-24l-11-29h-6v29h-22Z M155 20v20h15V20Z
+        M201 0h47l12 12v24l-8 8 8 8v24l-12 12h-47Z M223 19v16h15V19Z M223 53v16h15V53Z
+        M267 14l14-14h32l14 14v60l-14 14h-32l-14-14Z M289 21v46h16V21Z"/>
+      <path fill="url(#fire)" d="M352 0h22v67h30v21h-52Z
+        M410 14l14-14h32l14 14v74h-22V62h-16v26h-22Z M432 21v21h16V21Z
+        M477 13l13-13h46v21h-37v12h24l13 13v29l-13 13h-46V67h37V54h-24l-13-13Z
+        M543 0h54v20h-32v14h28v19h-28v15h32v20h-54Z
+        M604 0h47l12 12v34l-10 10 14 32h-24l-11-29h-6v29h-22Z M626 20v20h15V20Z"/>
+    </g>
+  </defs>
+  <g transform="translate(46 15) skewX(-14)" stroke-linejoin="round">
+    <use xlink:href="#type" stroke="#1b0e47" stroke-width="16" y="6"/>
+    <use xlink:href="#type" stroke="#1b0e47" stroke-width="14"/>
+    <use xlink:href="#type" stroke="white" stroke-width="2"/>
+    <path fill="white" d="M78 2l4-16 3 16 21 3-21 3-3 15-4-15-20-3zM588 65l3-12 3 12 16 3-16 3-3 13-3-13-16-3z"/>
+  </g>
+</svg>

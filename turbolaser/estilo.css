@@ -1,0 +1,159 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  color: white;
+  background: #180e44;
+  font: bold clamp(14px, min(4.5vw, 2.4vh), 23px)/1.3 system-ui, sans-serif;
+  text-align: center;
+}
+canvas, main, #race, #targets {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+main { background: linear-gradient(transparent 72%, #100926eb 98%) }
+h1 { margin: 0; position: absolute; width: 100%; top: 4% }
+h1 img { width: min(80vw, 91vh); filter: drop-shadow(0 5px 0 #190d47) }
+button {
+  background: #190f45df;
+  border: 2px solid #ffffff94;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 4px solid white; outline-offset: 3px }
+button:active { scale: .96 }
+nav {
+  display: flex;
+  gap: 8px;
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 1;
+}
+nav button { width: 44px; height: 44px; border-radius: 50% }
+svg {
+  width: 24px;
+  margin: auto;
+  display: block;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  fill: none;
+  stroke-linejoin: round;
+}
+#sound[aria-pressed=true] #mute, #sound[aria-pressed=false] #waves { display: none }
+#actions { position: absolute; bottom: max(2.5%, env(safe-area-inset-bottom)); width: 100% }
+#go, #shield {
+  border-radius: 13px;
+  transform: skew(-9deg);
+  font-weight: 1000;
+  text-transform: uppercase;
+  letter-spacing: -.03em;
+}
+#go {
+  color: #241042;
+  font-size: clamp(21px, min(9vw, 4.6vh), 48px);
+  padding: .18em 1.18em;
+  border: 3px solid #fff9a6;
+  background: linear-gradient(#fff063, #ffbe15);
+  box-shadow: 0 5px #f36a24, 0 9px #241042;
+}
+#go::after { content: ''; display: inline-block; border: .35em solid transparent; border-left: .5em solid; margin-left: .5em; margin-right: -.5em }
+p { margin: max(14px, 2vh) auto 0; text-shadow: 0 2px 3px #100926 }
+main.overlay { background: #130b37aa; display: grid; align-content: center; gap: 4vh }
+.overlay #actions { position: static }
+h2 {
+  margin: 0;
+  font: italic 1000 clamp(40px, min(10vw, 12vh), 130px)/1 system-ui;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+  text-shadow: 0 .06em #e31576, 0 .12em #180d43;
+}
+#position, #alert {
+  position: absolute;
+  font-size: clamp(22px, 4.6vh, 50px);
+  font-style: italic;
+  font-weight: 1000;
+  text-shadow: 0 3px #190e46;
+  left: max(18px, env(safe-area-inset-left));
+  top: max(10px, env(safe-area-inset-top));
+}
+#progress {
+  position: absolute;
+  top: max(30px, env(safe-area-inset-top));
+  width: 36%;
+  height: 14px;
+  background: #160e3a;
+  border: 2px solid #fff8;
+  border-radius: 8px;
+  left: 32%;
+}
+#progress div { height: 100%; background: #21efff; border-radius: inherit }
+#progress::after {
+  content: "";
+  position: absolute;
+  right: -9px;
+  top: -7px;
+  width: 24px;
+  height: 24px;
+  background: repeating-conic-gradient(white 0 25%, #241042 0 50%) 0 0/12px 12px;
+}
+#targets button {
+  position: absolute;
+  translate: -50% -50%;
+  border: none;
+  background: transparent;
+  cursor: crosshair;
+}
+#alert {
+  top: max(16%, 92px);
+  left: 50%;
+  translate: -50%;
+  font-size: clamp(20px, 4vh, 42px);
+  background: #c30b47;
+  padding: 4px 20px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+#shield {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  bottom: max(4%, env(safe-area-inset-bottom));
+  background: #281559;
+  border: 3px solid #42faff;
+  color: #54ffff;
+  box-shadow: 0 5px #0779b5;
+  padding: .35em 1em;
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  font-size: clamp(20px, 3.5vh, 36px);
+}
+#shield svg { width: 1.35em }
+#shield[aria-pressed=true] { background: #54ffff; color: #180d43 }
+#alert:not([hidden]) + #shield { background: #ffda36; color: #241042; border-color: white; box-shadow: 0 5px #e94823, 0 0 24px #ff6742 }
+@media (max-aspect-ratio: 6/5) {
+  h1 { top: max(10%, 65px) }
+  h1 img { width: 96vw }
+  #progress { top: max(72px, calc(env(safe-area-inset-top) + 60px)); width: 80%; left: 10% }
+}
+@media (max-height: 540px) {
+  #alert { top: 15% }
+  nav { gap: 4px; top: 6px; right: 6px }
+  nav button { width: 37px; height: 37px }
+  h1 { top: 3% }
+  h1 img { width: min(65vw, 86vh) }
+  p { font-size: 13px; margin-top: 12px }
+  #go { font-size: 21px }
+  #shield { bottom: 3%; padding-block: .2em }
+  #progress { top: 20px; width: 30%; left: 29% }
+}
