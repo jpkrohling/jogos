@@ -80,46 +80,126 @@ function pairs() {
   });
 }
 
+function flags() {
+  const capitals = {
+    Brasilien: "Brasília", Deutschland: "Berlin", Japan: "Tokio", Italien: "Rom", Frankreich: "Paris",
+  };
+  const countries = Object.keys(capitals);
+  const fly = country => `Wir fliegen nach ${country}.`;
+  return countries.map(country => ({
+    answer: fly(country),
+    others: alternatives(countries, country).map(fly),
+    picture: [[country]],
+    prompt: "Wohin fliegen wir?",
+    tip: `Die Hauptstadt ist ${capitals[country]}.`,
+  }));
+}
+
 function colors() {
-  const paints = { rot: "#f83734", gelb: "#ffda28", grün: "#63ce35", blau: "#2886ff", lila: "#a153dc" };
-  const subjects = ["Der Bus", "Die Blume", "Der Hut", "Der Fisch", "Der Apfel"];
+  const paints = { rote: "#f83734", gelbe: "#ffda28", grüne: "#63ce35", blaue: "#2886ff", lila: "#a153dc" };
+  const actions = [
+    ["Der", "Bus", "rast los", "steht still"],
+    ["Der", "Fisch", "springt", "schläft"],
+    ["Die", "Rakete", "startet", "landet"],
+    ["Der", "Hut", "fliegt weg", "liegt da"],
+    ["Der", "Apfel", "fällt", "hängt am Baum"],
+  ];
   const names = shuffle(Object.keys(paints));
-  return subjects.map((subject, i) => {
+  return actions.map(([article, noun, verb, wrong], i) => {
     const color = names[i];
+    const [other] = alternatives(names, color);
+    const text = (shade, action) => `${article} ${shade} ${noun} ${action}.`;
     return {
-      ...describe(subject, subjects, color, names,
-        (thing, name) => `${thing} ist ${name}.`),
-      picture: [[subject.split(" ")[1]]],
+      answer: text(color, verb),
+      others: [text(other, verb), text(color, wrong)],
+      picture: [[noun + "Aktion"]],
       paint: paints[color],
-      tip: "Welche Farbe siehst du?",
+      tip: "Farbe und Bewegung!",
     };
   });
 }
 
 function positions() {
-  const layouts = {
-    auf: [[1, 21, 98], [30, 0, 40]],
-    unter: [[1, 5, 98], [31, 56, 38]],
-    neben: [[38, 29, 62], [0, 44, 38]],
-  };
-  const subjects = ["Der Ball", "Der Apfel", "Das Buch", "Der Hut", "Der Fisch"];
-  const places = shuffle(["auf", "unter", "neben", "auf", "unter"]);
-  return subjects.map((subject, i) => {
-    const place = places[i];
-    const [table, item] = layouts[place];
-    return {
-      ...describe(subject, subjects, place, Object.keys(layouts),
-        (thing, position) => `${thing} liegt ${position} dem Tisch.`),
-      picture: [["Tisch", ...table], [subject.split(" ")[1], ...item]],
-      tip: "Auf, unter oder neben?",
-    };
-  });
+  return [
+    {
+      picture: [["FeuerSprung"]],
+      answer: "Der Truck springt über das Feuer.",
+      others: ["Der Truck rast ins Feuer.", "Der Truck springt über den See."],
+      tip: "Wo sind die Räder?",
+    },
+    {
+      picture: [["Bruecke"]],
+      answer: "Das Boot fährt unter die Brücke.",
+      others: ["Das Boot fährt am Turm vorbei.", "Das Boot fliegt über die Brücke."],
+      tip: "Was ist über dem Boot?",
+    },
+    {
+      picture: [["Baumflug"]],
+      answer: "Die Drohne fliegt über den Baum.",
+      others: ["Die Drohne fliegt ins Haus.", "Die Drohne fliegt unter den Baum."],
+      tip: "Schau über die Blätter!",
+    },
+    {
+      picture: [["WasserSprung"]],
+      answer: "Der Ninja springt ins Wasser.",
+      others: ["Der Ninja springt ins Feuer.", "Der Ninja klettert aus dem Wasser."],
+      tip: "Wohin zeigt der Pfeil?",
+    },
+    {
+      picture: [["Rennen"]],
+      answer: "Der Truck rast neben dem Zug.",
+      others: ["Der Truck rast neben dem Bus.", "Der Truck springt über den Zug."],
+      tip: "Wer fährt neben dem Truck?",
+    },
+  ];
+}
+
+function rescue() {
+  return [
+    {
+      prompt: "Von Rio nach Berlin!",
+      picture: [["Rio"]],
+      answer: "Die Drohne startet mit dem Pokal.",
+      others: ["Die Drohne startet mit dem Ball.", "Die Drohne lässt den Pokal fallen."],
+      tip: "Was trägt die Drohne?",
+    },
+    {
+      prompt: "Sturm über dem Atlantik!",
+      picture: [["Sturm"]],
+      answer: "Ein Blitz trifft die Drohne.",
+      others: ["Ein Blitz trifft das Boot.", "Ein Vogel packt die Drohne."],
+      tip: "Was kommt aus der Wolke?",
+    },
+    {
+      prompt: "Oh nein! Der Pokal!",
+      picture: [["Sturz"]],
+      answer: "Der Pokal fällt ins Meer.",
+      others: ["Der Pokal fällt ins Boot.", "Der Pokal fliegt zum Mond."],
+      tip: "Wo sind die Wellen?",
+    },
+    {
+      prompt: "Hilfe naht!",
+      picture: [["Rettung"]],
+      answer: "Der Ninja rettet den Pokal.",
+      others: ["Der Ninja rettet die Drohne.", "Ein Fisch holt den Pokal."],
+      tip: "Wer hat den Pokal?",
+    },
+    {
+      prompt: "Am Ziel in Berlin!",
+      picture: [["Berlin"]],
+      answer: "Der Ninja hebt den Pokal hoch.",
+      others: ["Der Ninja hebt den Ball hoch.", "Der Ninja wirft den Pokal weg."],
+      tip: "Was glänzt über seinem Kopf?",
+    },
+  ];
 }
 
 const levels = [
   { title: "Wörter", create: singleWords },
   { title: "Zahlen", create: quantities },
   { title: "Wortpaare", create: pairs },
-  { title: "Farben", create: colors },
-  { title: "Wo liegt was?", create: positions },
+  { title: "Flaggen", create: flags, ordered: true },
+  { title: "Farben in Aktion", create: colors },
+  { title: "Hindernisse", create: positions },
+  { title: "Rettet den Pokal!", create: rescue, ordered: true },
 ];

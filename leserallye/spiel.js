@@ -25,7 +25,9 @@ function startGame(number) {
 function startRound(number) {
   stage = number;
   const level = levels[stage];
-  deck = level ? shuffle(level.create()).slice(0, 5) : shuffle([...review]);
+  const tasks = level ? level.create() : [...review];
+  deck = level?.ordered ? tasks : shuffle(tasks);
+  if (level) deck = deck.slice(0, 5);
   index = 0;
   score();
   round.textContent = level ? `Stufe ${stage + 1}/${levels.length}` : "Übung";
@@ -61,7 +63,7 @@ function showTask() {
   const task = deck[index];
   const choices = shuffle([task.answer, ...task.others]);
   showPicture(task);
-  message.textContent = "Was passt zum Bild?";
+  message.textContent = task.prompt ?? "Was passt zum Bild?";
   words.className = task.answer.includes(".") ? "sentence" : task.answer.includes(" ") ? "phrase" : "";
   round.disabled = false;
   hint.hidden = false;

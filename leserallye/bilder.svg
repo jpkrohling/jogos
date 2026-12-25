@@ -90,4 +90,175 @@
     <path fill="#ffdf26" d="M23 10H77Q76 63 50 63Q24 63 23 10Z"/>
     <path stroke="none" fill="#f49204" d="M50 17L55 28L67 29L58 38L60 50L50 44L40 50L42 38L33 29L45 28Z"/>
   </g>
+  <g id="Brasilien" stroke="none">
+    <path fill="#009739" d="M1 15H99V85H1Z"/>
+    <path fill="#ffdf00" d="M9 50L50 23L91 50L50 77Z"/>
+    <circle cx="50" cy="50" r="17.5" fill="#012169"/>
+    <path fill="white" d="M33.6 44Q51 42 67.2 53L66.5 56Q51 45 32.9 46.5Z"/>
+    <path fill="white" d="M38 52l.7 1.6 1.7.1-1.3 1.2.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.2 1.7-.1Z"/>
+    <path stroke="white" stroke-width="1.25" d="M56 42h.1M55 47h.1M36 49h.1M40 51h.1M41 57h.1M44 60h.1M42 54h.1M45 52h.1M48 54h.1M50 52h.1M52 54h.1M49 55h.1M50 57h.1M50 64h.1M54 60h.1M56 59h.1M57 61h.1M58 63h.1M59 60h.1M60 58h.1M61 60h.1M62 58h.1M64 57h.1M65 56h.1M59 55h.1M44 57h.1"/>
+    <g fill="#008743" font-family="sans-serif" font-weight="bold" font-size="1.85">
+      <text x="36" y="45.8" transform="rotate(3 36 45.8)">ORDEM</text>
+      <text x="44.7" y="46.4" transform="rotate(9 44.7 46.4)">E</text>
+      <text x="47.5" y="47" transform="rotate(15 47.5 47)">PROG</text>
+      <text x="54" y="48.9" transform="rotate(26 54 48.9)">RESSO</text>
+    </g>
+  </g>
+  <g id="Deutschland" stroke="none">
+    <path fill="#000" d="M1 20H99V40H1Z"/>
+    <path fill="#d00" d="M1 40H99V60H1Z"/>
+    <path fill="#ffce00" d="M1 60H99V80H1Z"/>
+  </g>
+  <g id="Japan" stroke="none">
+    <path fill="white" stroke="#b9c9dc" stroke-width="1" d="M2 18H98V82H2Z"/>
+    <circle cx="50" cy="50" r="19.2" fill="#bc002d"/>
+  </g>
+  <g id="Italien" stroke="none">
+    <path fill="#009246" d="M2 18H34V82H2Z"/>
+    <path fill="white" stroke="#b9c9dc" stroke-width=".7" d="M34 18H66V82H34Z"/>
+    <path fill="#ce2b37" d="M66 18H98V82H66Z"/>
+  </g>
+  <g id="Frankreich" stroke="none">
+    <path fill="#002654" d="M2 18H34V82H2Z"/>
+    <path fill="white" stroke="#b9c9dc" stroke-width=".7" d="M34 18H66V82H34Z"/>
+    <path fill="#ed2939" d="M66 18H98V82H66Z"/>
+  </g>
+  <g id="Tempo" fill="none" stroke="#3179ba">
+    <path d="M4 35H20M8 47H26M3 59H16"/>
+  </g>
+  <g id="Wellen" stroke="#177ccc" stroke-width="3">
+    <path fill="#6fe0ff" d="M4 76Q15 87 27 76Q38 87 50 76Q61 87 73 76Q85 87 96 76V93H4" stroke="none"/>
+    <path fill="none" d="M4 76Q15 87 27 76Q38 87 50 76Q61 87 73 76Q85 87 96 76M16 87Q23 93 30 87M54 87Q61 93 68 87"/>
+  </g>
+  <g id="BusAktion">
+    <use href="#Tempo"/>
+    <use href="#Bus" transform="translate(22 11) scale(.78)"/>
+    <path stroke="#717990" d="M8 78H95"/>
+  </g>
+  <g id="FischAktion">
+    <use href="#Fisch" transform="translate(6 -4) scale(.88) rotate(-35 50 50)"/>
+    <path d="M10 60L6 55M30 66L35 60M15 68L11 66" stroke="#1687d5" stroke-width="3"/>
+    <use href="#Wellen"/>
+  </g>
+  <g id="RaketeAktion" transform="rotate(32 50 50)" stroke-width="3">
+    <path fill="#ff9026" d="M37 67Q34 83 50 99Q66 83 63 67Z"/>
+    <path fill="#ffeb25" stroke="none" d="M42 70Q42 80 50 90Q58 80 58 70Z"/>
+    <path fill="#8dace0" d="M35 42Q17 55 21 80L40 66M65 42Q83 55 79 80L60 66"/>
+    <path fill="var(--paint)" d="M50 2Q21 27 36 68H64Q79 27 50 2Z"/>
+    <circle cx="50" cy="35" r="11" fill="#eaffff"/>
+    <circle cx="50" cy="35" r="6" fill="#48cafa" stroke="none"/>
+  </g>
+  <g id="HutAktion">
+    <use href="#Hut" transform="translate(18 -4) scale(.76) rotate(-26 50 50)"/>
+    <path d="M3 60H19Q32 59 24 50M7 72H44Q56 74 50 82M15 84H29" fill="none" stroke="#448dd3"/>
+  </g>
+  <g id="ApfelAktion">
+    <path d="M10 5Q38 18 88 8" stroke="#754527" stroke-width="7" fill="none"/>
+    <path d="M39 22V31M55 21V34M70 18V29" stroke="#448dd3" stroke-width="3"/>
+    <use href="#Apfel" transform="translate(25 37) scale(.64)"/>
+    <path d="M14 39V80L6 72M14 80L22 72" fill="none"/>
+  </g>
+  <g id="Truck" stroke-width="4">
+    <path fill="#ff8714" d="M4 35H29L38 15H65L78 35H95V66H4Z"/>
+    <path fill="#87ecff" d="M38 35L44 21H61L69 35Z"/>
+    <path fill="#ffe635" stroke-width="2" d="M50 39H64L52 48H62L40 63L47 52H38Z"/>
+    <circle cx="23" cy="68" r="18" fill="#353552"/>
+    <circle cx="77" cy="68" r="18" fill="#353552"/>
+    <circle cx="23" cy="68" r="8" fill="#ff8714"/>
+    <circle cx="77" cy="68" r="8" fill="#ff8714"/>
+  </g>
+  <g id="FeuerSprung">
+    <use href="#Tempo" transform="translate(-2 -9) scale(.9)"/>
+    <use href="#Truck" transform="translate(24 -6) scale(.63) rotate(-13 50 50)"/>
+    <path fill="#ff5621" d="M37 94Q22 86 31 64L40 75L51 58L59 75L70 63Q81 85 64 94Z" stroke-width="3"/>
+    <path fill="#ffe241" d="M43 92L51 73L60 92Z" stroke="none"/>
+  </g>
+  <g id="Bruecke">
+    <path fill="#d97845" d="M5 22H95V76H82V64A32 32 0 0 0 18 64V76H5Z"/>
+    <path fill="none" d="M5 10H95M9 10V22M27 10V22M50 10V22M73 10V22M91 10V22"/>
+    <path fill="#ffec49" d="M23 63H78L66 82H35Z"/>
+    <path fill="#6fe0ff" d="M40 63V49H53L65 63Z"/>
+    <path d="M28 52H33M22 58H31" stroke="#3179ba" stroke-width="3"/>
+    <use href="#Wellen"/>
+  </g>
+  <g id="Flieger">
+    <path d="M19 11V25L49 36L81 25V11M4 10H34M66 10H96" fill="none" stroke-width="6"/>
+    <rect x="22" y="21" width="56" height="33" rx="14" fill="#9adfff" stroke-width="5"/>
+    <rect x="29" y="28" width="42" height="19" rx="9"/>
+    <path stroke="#44ffee" stroke-width="5" d="M41 35V40M59 35V40"/>
+  </g>
+  <g id="Baumflug">
+    <use href="#Baum" transform="translate(22 37) scale(.67)"/>
+    <use href="#Tempo" transform="translate(2 -7) scale(.61)"/>
+    <use href="#Flieger" transform="translate(20 0) scale(.66)"/>
+  </g>
+  <g id="Ninja">
+    <path fill="#e52b36" d="M27 22L2 12L14 25L1 34L27 31Z"/>
+    <path fill="#303352" d="M33 51Q24 70 36 83H64Q76 70 67 51Z"/>
+    <path d="M41 80L30 92M59 80L70 92" fill="none" stroke-width="13"/>
+    <circle cx="50" cy="30" r="28" fill="#303352"/>
+    <path fill="#ffe1b3" d="M26 27H74V37Q50 49 26 37Z"/>
+    <path fill="#f43136" d="M21 27L23 16Q50 11 77 16L79 27Z"/>
+    <path d="M40 31V35M60 31V35" stroke-width="6"/>
+    <path d="M50 16V24M46 20H54" stroke="#ffe037"/>
+    <path d="M32 70H68" stroke="#ed3949" stroke-width="7"/>
+  </g>
+  <g id="WasserSprung">
+    <g transform="translate(3 5) scale(.65) rotate(19 50 50)">
+      <path d="M38 62L13 42M62 62L85 42" stroke-width="12" fill="none"/>
+      <use href="#Ninja"/>
+    </g>
+    <path d="M81 16V61L68 48M81 61L94 48" stroke="#2466ce" stroke-width="6" fill="none"/>
+    <use href="#Wellen"/>
+  </g>
+  <g id="Rennen">
+    <path fill="#e24145" d="M4 8H67Q84 8 96 37H4Z"/>
+    <path fill="#aff7ff" d="M19 16H34V26H19ZM43 16H55V26H43ZM65 16H77L85 26H65Z" stroke-width="3"/>
+    <path d="M4 44H96" stroke="#525471"/>
+    <path d="M8 50H93" stroke="#525471" stroke-dasharray="6 7"/>
+    <use href="#Tempo" transform="translate(0 41) scale(.8)"/>
+    <use href="#Truck" transform="translate(37 45) scale(.6)"/>
+  </g>
+  <g id="Fracht">
+    <path fill="none" d="M40 43L25 61M60 43L75 61"/>
+    <use href="#Flieger" transform="translate(5 0) scale(.9)"/>
+    <use href="#Pokal" transform="translate(24 46) scale(.52)"/>
+  </g>
+  <g id="Rio">
+    <path fill="#51bed9" stroke="none" d="M2 80H98V95H2Z"/>
+    <path fill="#59b763" stroke-width="2" d="M1 82Q9 77 13 54Q19 37 28 62L37 82Z"/>
+    <path d="M5 49V6" stroke-width="2"/>
+    <use href="#Brasilien" transform="translate(5 1) scale(.34)"/>
+    <use href="#Fracht" transform="translate(35 18) scale(.65)"/>
+    <path d="M43 88V75M50 93V85M82 89V79" stroke-width="3" stroke="#2074b8"/>
+  </g>
+  <g id="Sturm">
+    <path fill="#6a7298" d="M15 30C0 30 1 11 17 12C23 -2 43 2 47 11C60 1 75 4 77 14C96 9 101 29 85 30Z"/>
+    <path d="M12 41L7 51M22 58L17 68M90 39L85 49M18 80L13 90" stroke="#209bd0" stroke-width="3"/>
+    <use href="#Fracht" transform="translate(28 39) scale(.63) rotate(18 50 50)"/>
+    <path fill="#ffdb22" stroke-width="3" d="M39 19H61L48 34H58L40 58L42 42H25Z"/>
+  </g>
+  <g id="Sturz">
+    <use href="#Flieger" transform="translate(3 0) scale(.55) rotate(-14 50 30)"/>
+    <path d="M63 16V34M74 8V28M85 22V42" stroke-width="3" stroke="#339dcc"/>
+    <use href="#Pokal" transform="translate(38 32) scale(.55) rotate(30 50 50)"/>
+    <path d="M33 69L26 59M84 67L91 56" stroke="#177ccc"/>
+    <use href="#Wellen"/>
+  </g>
+  <g id="Rettung">
+    <path d="M23 60L9 72M40 62L61 53" stroke-width="10" fill="none"/>
+    <use href="#Ninja" transform="translate(-6 12) scale(.78)"/>
+    <use href="#Pokal" transform="translate(48 18) scale(.51) rotate(13 50 50)"/>
+    <path d="M12 51L6 46M88 69L94 61" stroke="#177ccc"/>
+    <use href="#Wellen"/>
+  </g>
+  <g id="Berlin">
+    <path fill="#ffdc8a" stroke="#bd7736" stroke-width="2" d="M4 57H96V92H4ZM12 65V92H20V65ZM26 65V92H74V65ZM80 65V92H88V65ZM1 56L9 47H91L99 56Z"/>
+    <path d="M5 46V7" stroke-width="2"/>
+    <use href="#Deutschland" transform="translate(4 5) scale(.23)"/>
+    <path d="M42 73L25 46L31 16M61 73L75 46L69 16" stroke-width="9" fill="none"/>
+    <use href="#Ninja" transform="translate(21 40) scale(.58)"/>
+    <use href="#Pokal" transform="translate(28 -2) scale(.44)"/>
+    <path d="M80 9L75 17M91 26L81 27M86 42L82 39" stroke="#f59400"/>
+  </g>
 </svg>
