@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rainha dos Morcegos</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="rainha.js"></script>
+  <script defer src="cenarios.js"></script>
+  <script defer src="jogo.js"></script>
+</head>
+<body>
+  <canvas id="scene" aria-label="A rainha dos morcegos no castelo"></canvas>
+  <nav>
+    <button id="pause" aria-label="Pausar" hidden>
+      <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.5"/></svg>
+    </button>
+    <button id="sound" aria-label="Som" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path id="mute" d="M16 9l6 6m-6 0 6-6"/></svg>
+    </button>
+    <button id="full" aria-label="Tela cheia" hidden>
+      <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+    </button>
+  </nav>
+  <div id="score" hidden></div>
+  <div id="progress" hidden><div></div></div>
+  <div id="notice" role="status"></div>
+  <section id="salon" hidden>
+    <h2></h2>
+    <div id="tabs"></div>
+    <div id="items"></div>
+    <div id="choose">
+      <button id="buy" class="big" hidden></button>
+      <button id="fly" class="big"></button>
+    </div>
+  </section>
+  <main>
+    <h1>Rainha <small>dos</small> Morcegos</h1>
+    <div id="message" hidden><h2></h2><p></p></div>
+    <button id="go" class="big">Jogar!</button>
+  </main>
+</body>
+</html>
