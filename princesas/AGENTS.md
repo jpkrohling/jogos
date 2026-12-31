@@ -1,0 +1,19 @@
+# Corrida das Princesas
+
+Jogo em alemão e português do Brasil para quem ainda não lê. Toda instrução precisa funcionar por voz ou figura. [licoes.js](licoes.js) contém os textos, as perguntas e as palavras dos dois idiomas. [princesas.js](princesas.js) desenha as princesas, as joias e o castelo. [jogo.js](jogo.js) controla a corrida, a voz e os recordes. [estilo.css](estilo.css) organiza as telas.
+
+O relógio conta para cima. Não há derrota nem limite de tempo. Acertar de primeira acelera o trecho seguinte, e errar bloqueia as respostas por um instante. Assim, saber a resposta rende mais que chutar.
+
+- Texto novo → inclua nos dois idiomas em `texts`.
+- Palavra nova → use só letras de A a Z, com o número de letras da fase, e um emoji que a criança ligue à palavra falada.
+- Voz → use somente vozes locais. Sem voz ou com o som desligado, `showPrompt()` mostra a resposta em joias ou letras.
+- `localStorage` guarda idioma, princesa, recordes e respostas erradas em `corrida-das-princesas`. Até três respostas erradas voltam na próxima corrida da mesma fase. Mudar o número de portões invalida os recordes, que guardam o tempo de chegada a cada portão.
+
+## Teste rápido
+
+1. Apague `corrida-das-princesas` do armazenamento local e recarregue. Troque entre **Deutsch** e **Português** e confira os textos e a voz.
+2. Em **Números**, pule com toque e com Espaço para pegar as três joias. Erre uma porta e confira a pista. O trecho seguinte deve ser mais lento que depois de um acerto de primeira.
+3. Em **Letras**, confira a figura e o nome da letra. Desligue o som e confira que a letra aparece ao lado da figura.
+4. Em **Palavras**, monte uma palavra com letra repetida, como **Ball** ou **carro**. Qualquer uma das letras iguais deve servir.
+5. Termine e repita a mesma fase. A princesa apagada deve percorrer a trilha no ritmo do recorde. Pause com **Ⅱ** ou Esc e confira que o relógio para e a pergunta some. **Ⅱ** também continua a corrida.
+6. Repita em tela estreita e em celular deitado. A princesa não pode cobrir os números e as letras das portas.

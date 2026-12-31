@@ -1,0 +1,251 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  --ink: #3b1748;
+  --gold: #ffc93c;
+  --pink: #f0569a;
+  --cream: #fff8ef;
+  --ground: 17vh;
+  --hero: min(34vh, 40vw);
+  --sky: linear-gradient(#8fdcff, #ffe3f1 75%);
+}
+body[data-course=letters] { --sky: linear-gradient(#ffb37d, #ffd9e8 75%) }
+body[data-course=words] { --sky: linear-gradient(#4a3aa5, #e79be0 75%) }
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  color: var(--ink);
+  background: #8fdcff;
+  font: 800 18px/1.2 ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  text-align: center;
+}
+button {
+  padding: 0;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 5px solid #2368e8; outline-offset: 3px }
+svg { display: block }
+nav svg, #listen svg, .big svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linejoin: round }
+
+#world { position: absolute; inset: 0; overflow: hidden; background: var(--sky) }
+#hills, #garden, #path { position: absolute; left: 0; right: 0; background-size: auto 100%; will-change: transform }
+#hills { bottom: var(--ground); right: -138vh; height: 46vh; background-image: url(colinas.svg) }
+#garden { bottom: calc(var(--ground) - 2vh); right: -94vh; height: 14vh; background-image: url(jardim.svg) }
+#path {
+  right: -180px;
+  bottom: 0;
+  height: var(--ground);
+  border-top: 5px solid var(--ink);
+  background: repeating-linear-gradient(90deg, #f6d6a8 0 90px, #efc88f 90px 180px);
+}
+#wall {
+  position: absolute;
+  left: 3%;
+  width: 94%;
+  bottom: calc(var(--ground) - 5px);
+  padding: 4vh 2% 0 21%;
+  border: 5px solid var(--ink);
+  background: repeating-linear-gradient(#0000 0 34px, #d9b9e8 34px 38px), #f0dcf8;
+}
+#wall::before {
+  content: "";
+  position: absolute;
+  inset: auto -5px 100%;
+  height: 3vh;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 5px, #f0dcf8 5px 40px, var(--ink) 40px 45px, #0000 45px 80px);
+}
+#doors { display: flex; justify-content: center; align-items: end; gap: 2.5% }
+#doors button {
+  flex: 0 1 min(27vw, 30vh);
+  min-width: 0;
+  height: min(35vh, 44vw);
+  border-width: 5px;
+  border-bottom: 0;
+  border-radius: 50vh 50vh 0 0;
+  background: linear-gradient(90deg, #0000 48%, #3b174833 48% 52%, #0000 52%), var(--door);
+  color: white;
+  font-size: min(14vh, 15vw);
+  -webkit-text-stroke: .14em var(--ink);
+  paint-order: stroke fill;
+}
+#doors button:nth-child(3n+1) { --door: #f0569a }
+#doors button:nth-child(3n+2) { --door: #7a5be0 }
+#doors button:nth-child(3n) { --door: #1fa7b8 }
+#doors.letters button { flex-basis: min(12vw, 20vh); height: min(24vh, 30vw); font-size: min(10vh, 10vw) }
+#doors .open { background: radial-gradient(circle at 50% 70%, #fffbe0, #ffdf6b) }
+#doors.letters :disabled, .paused #doors, .paused #prompt { visibility: hidden }
+#doors .wrong { background: #a99bb0; opacity: .55; animation: shake .4s }
+#castle { position: absolute; left: 50%; bottom: calc(var(--ground) - 5px); width: min(62vh, 80vw); translate: -50% }
+#wall, #castle, #hero { will-change: transform }
+
+#hero {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--ground) * .45);
+  width: var(--hero);
+  margin-left: calc(var(--hero) / -2);
+  pointer-events: none;
+}
+#hero.turbo::before {
+  content: "";
+  position: absolute;
+  inset: 22% 45% 14% -45%;
+  background: repeating-linear-gradient(#ffc93c 0 7px, #0000 7px 20px, #fff 20px 27px, #0000 27px 40px);
+  mask: linear-gradient(90deg, #0000, #000);
+  -webkit-mask: linear-gradient(90deg, #0000, #000);
+}
+.princess { position: relative; width: 100%; overflow: visible }
+#hero.happy .princess { animation: hop .4s infinite alternate ease-out }
+.running .princess { animation: bob .32s infinite alternate; transform: rotate(5deg) }
+.leg { transform-origin: 0 -24px }
+.running .leg { animation: step .32s infinite alternate ease-in-out }
+.running .other { animation-direction: alternate-reverse }
+#gems .gem { position: absolute; left: 0; bottom: 0; width: 9vh; margin-left: -4.5vh }
+#gems .taken { display: none }
+#tap { position: absolute; left: 50%; top: 24%; margin-left: -.5em; font-size: 15vh; line-height: 1; pointer-events: none; animation: tap .5s infinite alternate }
+
+#track {
+  position: absolute;
+  top: max(22px, env(safe-area-inset-top));
+  left: calc(118px + env(safe-area-inset-left));
+  right: calc(180px + env(safe-area-inset-right));
+  height: 14px;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  background: var(--cream);
+}
+#track::after { content: "🏰"; position: absolute; right: -16px; top: -14px; font-size: 26px }
+#track i { position: absolute; top: -20px; left: 0; width: 44px; margin-left: -22px }
+#ghost { opacity: .55; filter: grayscale(1) brightness(1.5) }
+#clock {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  min-width: 84px;
+  padding: 7px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 30px;
+  background: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+nav { position: absolute; z-index: 3; display: flex; gap: 6px; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)) }
+nav button { width: 46px; height: 46px; border-width: 3px; border-radius: 50%; background: var(--cream) }
+nav svg, #listen svg { margin: auto }
+#sound[aria-pressed=true] #mute, #sound[aria-pressed=false] #waves { display: none }
+
+#prompt {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  translate: -50%;
+  max-width: 96vw;
+  min-height: min(20vh, 150px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 20px;
+  border: 5px solid var(--ink);
+  border-radius: 30px;
+  background: white;
+}
+#listen { flex: none; width: 62px; height: 62px; border-radius: 50%; background: var(--gold) }
+#listen svg { width: 34px }
+#picture { display: flex; align-items: center; gap: 14px; font-size: min(13vh, 92px); line-height: 1.1 }
+#picture:empty { display: none }
+#picture > svg { width: min(13vh, 92px) }
+#picture b { font-size: .85em; color: var(--pink) }
+.count { display: grid; gap: 3px }
+.count .gem { width: min(6.6vh, 42px, 6.4vw) }
+.recount .gem { animation: pop .4s both; animation-delay: calc(var(--i) * .3s) }
+#slots { display: flex; gap: 6px }
+#slots:empty { display: none }
+#slots span {
+  width: min(10vh, 13vw, 66px);
+  line-height: min(11vh, 14vw, 74px);
+  border: 4px dashed #b79cc2;
+  border-radius: 12px;
+  font-size: min(8vh, 10vw, 52px);
+  color: #cfc0d6;
+}
+#slots .next { border-color: var(--pink) }
+#slots .hint { background: #ffe0ee; color: var(--pink) }
+#slots .filled { border: 4px solid var(--ink); background: var(--gold); color: var(--ink) }
+
+#menu, #panel { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center }
+#menu { justify-content: safe center; gap: 2.6vh; padding: 62px 14px 16px; overflow-y: auto; background: #fff3 }
+h1, #panel h2 {
+  margin: 0;
+  color: var(--gold);
+  font-size: clamp(30px, min(8.6vw, 11vh), 84px);
+  font-weight: 900;
+  line-height: 1;
+  -webkit-text-stroke: .16em var(--ink);
+  paint-order: stroke fill;
+}
+#languages, #princesses { display: flex; gap: 12px }
+#languages button { display: flex; align-items: center; gap: 10px; padding: 7px 16px }
+#languages svg { width: 36px; border: 2px solid var(--ink); border-radius: 4px }
+#languages [aria-pressed=true], #princesses [aria-pressed=true] { background: var(--gold); box-shadow: 0 0 0 4px var(--ink) }
+#princesses button { width: min(19vw, 17vh, 132px); padding: 4px }
+#courses { display: flex; justify-content: center; gap: 14px; width: 100%; max-width: 960px }
+.course { flex: 1; padding: 10px; border: 4px solid var(--ink); border-radius: 24px; background: var(--color) }
+.course:nth-child(1) { --color: #ff9ec9 }
+.course:nth-child(2) { --color: #ffd36b }
+.course:nth-child(3) { --color: #b7a1ff }
+.course h2 { margin: 0 0 8px; font-size: clamp(18px, 2.6vw, 28px) }
+.course div { display: flex; gap: 8px }
+.course button { flex: 1; min-width: 0; min-height: 62px; font-size: clamp(14px, 1.7vw, 19px); white-space: nowrap }
+.course i { display: inline-block; width: 11px; height: 14px; margin: 0 1px; border: 2px solid; border-radius: 3px; background: var(--gold) }
+.course small { display: block; color: #a02a68; font-size: 14px }
+
+#panel { gap: 2.4vh; padding: max(84px, 13vh) 16px 16px; background: #3b174866 }
+#panel p { margin: 0; white-space: pre-line; color: white; font-size: clamp(19px, 3.4vh, 28px); text-shadow: 0 2px 4px var(--ink) }
+#panel div { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px }
+.big { display: flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 40px; box-shadow: 0 5px var(--ink); font-size: 24px }
+#again { background: var(--gold) }
+
+@keyframes bob { to { translate: 0 -5% } }
+@keyframes step { from { transform: translateX(-9px) rotate(28deg) } to { transform: translateX(9px) rotate(-28deg) } }
+@keyframes shake { 25% { translate: -9px } 75% { translate: 9px } }
+@keyframes hop { to { translate: 0 -16% } }
+@keyframes tap { to { translate: 0 18%; scale: .85 } }
+@keyframes pop { 50% { scale: 1.5 } }
+
+@media (orientation: portrait) {
+  :root { --ground: 28vh; --hero: min(22vh, 40vw) }
+  #hero { bottom: 3vh }
+  #wall { padding-left: 2% }
+  #doors.letters button { flex-basis: 15vw }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  #courses { flex-direction: column; gap: 10px }
+  .course { flex: none }
+  .course h2 { margin-bottom: 5px }
+  .course button { font-size: 18px }
+  #track { top: 76px; left: 34px; right: 40px }
+  #prompt { top: 120px; flex-wrap: wrap; width: max-content }
+}
+@media (max-height: 480px) {
+  #menu { gap: 8px; padding-top: 10px }
+  .course h2 { margin-bottom: 4px }
+  .course button { min-height: 48px }
+  .course i { width: 8px; height: 11px }
+  #prompt { top: 58px; min-height: 0; padding-block: 4px }
+  #listen { width: 50px; height: 50px }
+}
+@media (prefers-reduced-motion: reduce) {
+  #doors .wrong, .running .princess { animation: none }
+}
