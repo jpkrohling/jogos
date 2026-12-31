@@ -52,7 +52,7 @@ const numberNames = {
   pt: "um dois três quatro cinco seis sete oito nove dez onze doze treze catorze quinze dezesseis dezessete dezoito dezenove vinte".split(" "),
 };
 
-// A voz em português lê letras soltas como palavras, então recebe o nome delas por extenso.
+// Por extenso, para a voz em português não ler as letras soltas como palavras.
 const letterNames = {
   A: "á", B: "bê", C: "cê", D: "dê", E: "é", F: "éfe", G: "gê", H: "agá", I: "i", J: "jota", K: "cá", L: "éle", M: "ême",
   N: "êne", O: "ó", P: "pê", Q: "quê", R: "érre", S: "ésse", T: "tê", U: "u", V: "vê", W: "dáblio", X: "xis", Y: "ípsilon", Z: "zê",
@@ -157,4 +157,26 @@ function letterName(lang, letter) {
 function createTasks(lang, course, level, tricky) {
   const pool = course === "words" ? Object.keys(words[lang][level]) : courses[course].pools[level];
   return drawItems(pool,courses[course].gates,tricky).map((key,i) => ({key, ...builders[course](lang,level,key,i)}));
+}
+
+/* Falas gravadas */
+
+function phraseFile(lang, phrase) {
+  const name = phrase.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replaceAll(" ","-");
+  return `vozes/${lang}/${name}.mp3`;
+}
+
+function allPhrases(lang) {
+  const t = texts[lang];
+  const names = numberNames[lang];
+  const letters = alphabet.map(letter => letterName(lang,letter));
+  const spelled = words[lang].flatMap(Object.keys);
+  return [
+    t.title, t.jump, t.done, t.record, t.count, t.countAgain,
+    ...names, ...names.map(t.find), ...names.map(t.not.numbers),
+    ...names.slice(2).map((_,i) => t.after(names[i],names[i+1])),
+    ...letters, ...letters.map(t.not.letters),
+    ...alphabet.map((letter,i) => t.letter(letters[i],initials[lang][letter][0])),
+    ...spelled, ...spelled.map(t.build),
+  ];
 }

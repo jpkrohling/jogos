@@ -15,7 +15,6 @@ const panel = $("#panel");
 const pauseButton = $("#pause");
 const sound = $("#sound");
 const full = $("#full");
-const speech = window.speechSynthesis;
 
 const saveKey = "corrida-das-princesas";
 const sectionSeconds = 3;
@@ -40,7 +39,7 @@ const scenery = [
 let game = null;
 let lastFrame = 0;
 let audio;
-let voice;
+let hasVoice = true;
 
 try { Object.assign(save,JSON.parse(localStorage.getItem(saveKey))); } catch { /* O jogo começa sem recordes. */ }
 
@@ -57,7 +56,7 @@ const myPrincess = () => princesses.find(({id}) => id === save.princess) ?? prin
 /* Som e voz */
 
 const soundOn = () => sound.getAttribute("aria-pressed") === "true";
-const canSpeak = () => Boolean(voice) && soundOn();
+const canSpeak = () => hasVoice && soundOn();
 
 function tone(start, end, length, delay = 0) {
   if (!audio || !soundOn()) return;
@@ -74,21 +73,33 @@ function tone(start, end, length, delay = 0) {
   osc.stop(at+length);
 }
 
-function findVoice() {
-  const local = speech.getVoices().filter(({localService}) => localService);
-  const speaks = code => local.find(({lang}) => lang.replace("_","-").toLowerCase().startsWith(code));
-  voice = speaks(text().code.toLowerCase()) ?? speaks(save.lang);
-  if (game?.phase === "ask") showPrompt();
+// Um só elemento de áudio, porque o iOS libera o som por elemento no primeiro toque.
+const player = new Audio();
+let queue = [];
+
+function playNext() {
+  const sentence = queue.shift();
+  if (!sentence) return;
+  player.src = phraseFile(save.lang,sentence);
+  player.play().catch(({name}) => { if (name !== "AbortError") loseVoice(); });
 }
 
-function say(sentence) {
+function say(...sentences) {
   if (!canSpeak()) return;
-  speech.cancel();
-  const utterance = new SpeechSynthesisUtterance(sentence);
-  utterance.voice = voice;
-  utterance.lang = voice.lang;
-  utterance.rate = .9;
-  speech.speak(utterance);
+  queue = sentences;
+  playNext();
+}
+
+function hush() {
+  queue = [];
+  player.pause();
+}
+
+function loseVoice() {
+  if (!hasVoice) return;
+  hasVoice = false;
+  hush();
+  if (game?.phase === "ask") showPrompt();
 }
 
 /* Menu */
@@ -96,7 +107,7 @@ function say(sentence) {
 function showMenu() {
   game = null;
   document.body.classList.remove("paused");
-  speech?.cancel();
+  hush();
   delete document.body.dataset.course;
   for (const part of [$("#tap"),wall,castle,hero,track,clock,prompt,pauseButton,panel]) part.hidden = true;
   gemLayer.replaceChildren();
@@ -140,6 +151,7 @@ function startGame(course, level) {
   for (const part of [hero,track,clock,pauseButton]) part.hidden = false;
   hero.innerHTML = $("#runner").innerHTML = $("#ghost").innerHTML = drawPrincess(myPrincess());
   $("#ghost").hidden = !game.record;
+  hasVoice = true;
   startSection(1);
   $("#tap").hidden = false;
   say(text().jump);
@@ -150,6 +162,8 @@ function startSection(speed) {
   prompt.hidden = true;
   hero.className = speed > 1 ? "running turbo" : "running";
   gemLayer.innerHTML = gemSVG.repeat(3);
+  const next = currentTask();
+  if (next && canSpeak()) fetch(phraseFile(save.lang,next.say)).catch(loseVoice); // deixa a próxima pergunta no cache
 }
 
 function placeHero(height = 0) {
@@ -297,7 +311,8 @@ function miss(button, task, spelling) {
   else button.disabled = true;
   tone(260,170,.25);
   showPrompt();
-  say(spelling ? task.say : `${text().not[game.course](spokenName(button.textContent))} ${task.retry ?? task.say}`);
+  if (spelling) say(task.say);
+  else say(text().not[game.course](spokenName(button.textContent)),task.retry ?? task.say);
 }
 
 function remember(key) {
@@ -344,7 +359,7 @@ function pause() {
   if (!game || game.paused || game.phase === "done") return;
   game.paused = true;
   document.body.classList.add("paused");
-  speech?.cancel();
+  hush();
   hero.classList.remove("running");
   showPanel(text().paused,"",text().resume);
 }
@@ -394,7 +409,6 @@ $("#languages").onclick = ({target}) => {
   if (!button) return;
   save.lang = button.dataset.lang;
   store();
-  if (speech) findVoice();
   drawMenu();
   say(text().title);
 };
@@ -416,7 +430,7 @@ listen.onclick = () => say(currentTask().say);
 pauseButton.onclick = () => game.paused ? resume() : pause();
 sound.onclick = () => {
   sound.setAttribute("aria-pressed",!soundOn());
-  if (!soundOn()) speech?.cancel();
+  if (!soundOn()) hush();
   if (game?.phase === "ask") showPrompt();
 };
 $("#world").addEventListener("pointerdown",jump);
@@ -447,9 +461,6 @@ if (document.fullscreenEnabled) {
   // O Esc que sai da tela cheia não chega ao jogo.
   document.addEventListener("fullscreenchange",() => { if (!document.fullscreenElement) pause(); });
 }
-if (speech) {
-  findVoice();
-  speech.onvoiceschanged = findVoice;
-}
+player.onended = playNext;
 showMenu();
 requestAnimationFrame(frame);
