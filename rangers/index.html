@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Missão Ranger</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="rangers.js"></script>
+  <script defer src="licoes.js"></script>
+  <script defer src="jogo.js"></script>
+</head>
+<body>
+  <div id="world">
+    <div id="city"></div>
+    <div id="street"></div>
+    <div id="road"></div>
+    <div id="squad" hidden></div>
+    <div id="mega" hidden></div>
+    <div id="bolts"></div>
+    <div id="laser" hidden></div>
+    <div id="hero" hidden></div>
+    <div id="tap" aria-hidden="true" hidden>👆</div>
+  </div>
+  <div id="track" hidden><div id="stars"></div><i id="ghost"></i><i id="runner"></i></div>
+  <div id="clock" hidden></div>
+  <div id="shields" role="img" hidden></div>
+  <div id="prompt" hidden>
+    <button id="listen"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+    <div id="picture" role="img"></div>
+    <div id="slots"></div>
+  </div>
+  <nav>
+    <button id="pause" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.5"/></svg></button>
+    <button id="sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path id="mute" d="M16 9l6 6m-6 0 6-6"/></svg></button>
+    <button id="full" hidden><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+  </nav>
+  <main id="menu">
+    <h1></h1>
+    <div id="languages">
+      <button data-lang="de" lang="de"><svg viewBox="0 0 30 20"><path fill="#222" d="M0 0h30v7H0z"/><path fill="#d8202f" d="M0 6.7h30v7H0z"/><path fill="#ffce2e" d="M0 13.4h30V20H0z"/></svg>Deutsch</button>
+      <button data-lang="pt" lang="pt-BR"><svg viewBox="0 0 30 20"><path fill="#199b45" d="M0 0h30v20H0z"/><path fill="#ffdf2b" d="M15 2 27 10 15 18 3 10z"/><circle cx="15" cy="10" r="4.4" fill="#26358c"/></svg>Português</button>
+    </div>
+    <div id="rangers"></div>
+    <div id="courses"></div>
+  </main>
+  <section id="panel" hidden>
+    <h2></h2>
+    <p></p>
+    <div>
+      <button id="again" class="big"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg><span></span></button>
+      <button id="home" class="big"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M6 10v10h12V10"/></svg><span></span></button>
+    </div>
+  </section>
+</body>
+</html>
