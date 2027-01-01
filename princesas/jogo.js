@@ -23,7 +23,7 @@ const swapAt = 1.1; // a muralha antiga já saiu e a próxima ainda não entrou
 const jumpSeconds = .85;
 const homeX = () => innerWidth > innerHeight ? .11 : .2;
 const enterSeconds = .45;
-const wrongSeconds = .9;
+const thinkSeconds = 5;
 
 const save = {
   lang: /^de/i.test(navigator.language) ? "de" : "pt",
@@ -106,7 +106,7 @@ function loseVoice() {
 
 function showMenu() {
   game = null;
-  document.body.classList.remove("paused");
+  document.body.classList.remove("paused","thinking");
   hush();
   delete document.body.dataset.course;
   for (const part of [$("#tap"),wall,castle,hero,track,clock,prompt,pauseButton,panel]) part.hidden = true;
@@ -145,6 +145,7 @@ function startGame(course, level) {
     record: save.records[id],
     gate: 0, time: 0, splits: [], heroX: homeX(),
   };
+  $("#stars").innerHTML = game.tasks.map((_,i) => `<b style="left:${100*(i+1)/(game.tasks.length+1)}%">★</b>`).join("");
   document.body.dataset.course = course;
   menu.hidden = panel.hidden = true;
   wall.hidden = castle.hidden = true;
@@ -187,7 +188,10 @@ function showNextWall() {
   const task = currentTask();
   wall.hidden = !task;
   castle.hidden = Boolean(task);
-  if (!task) return;
+  if (task) showDoors(task);
+}
+
+function showDoors(task) {
   doors.className = task.kind === "word" ? "letters" : "";
   doors.replaceChildren(...task.options.map(label => {
     const button = document.createElement("button");
@@ -270,6 +274,8 @@ function showPrompt() {
   }).join("");
 }
 
+const freeDoor = label => [...doors.children].find(door => !door.disabled && door.textContent === label);
+
 function spokenName(label) {
   return game.course === "numbers" ? numberNames[save.lang][label-1] : letterName(save.lang,label);
 }
@@ -303,16 +309,23 @@ function choose(button) {
 
 function miss(button, task, spelling) {
   game.missed = true;
-  game.waitUntil = game.time+wrongSeconds;
-  button.classList.remove("wrong");
-  void button.offsetWidth; // reinicia a animação
+  game.waitUntil = game.time+thinkSeconds;
   button.classList.add("wrong");
-  if (spelling) setTimeout(() => button.classList.remove("wrong"),wrongSeconds*1000);
-  else button.disabled = true;
+  document.body.classList.add("thinking");
   tone(260,170,.25);
   showPrompt();
-  if (spelling) say(task.say);
-  else say(text().not[game.course](spokenName(button.textContent)),task.retry ?? task.say);
+  const correction = spelling ? [] : [text().not[game.course](spokenName(button.textContent))];
+  say(...correction,text().think,task.retry ?? task.say);
+}
+
+// As portas voltam com outro sorteio, para que não dê para acertar por eliminação.
+function reopenDoors() {
+  const task = currentTask();
+  game.waitUntil = 0;
+  document.body.classList.remove("thinking");
+  task.options = builders[game.course](save.lang,game.level,task.key,game.gate).options;
+  showDoors(task);
+  for (const letter of task.answer.slice(0,game.filled)) freeDoor(letter).disabled = true;
 }
 
 function remember(key) {
@@ -326,6 +339,7 @@ function updateEntry(dt) {
   game.heroX = game.fromX+(game.goal-game.fromX)*game.progress;
   placeHero();
   if (game.progress < 1) return;
+  $("#stars").children[game.gate].className = game.missed ? "lost" : "won";
   game.gate++;
   startSection(game.missed ? 1 : 1.5);
 }
@@ -344,7 +358,8 @@ function finish() {
   const heading = isRecord && game.record ? t.record : t.done;
   [523,659,784,1047].forEach((note,i) => tone(note,note,.45,i*.13));
   say(heading);
-  showPanel(heading,t.result(seconds(game.time),seconds(Math.min(game.time,best))),t.again);
+  const stars = [...$("#stars").children].map(star => star.className === "won" ? "⭐" : "☆").join("");
+  showPanel(heading,`${stars}\n${t.result(seconds(game.time),seconds(Math.min(game.time,best)))}`,t.again);
 }
 
 function showPanel(heading, line, action) {
@@ -395,6 +410,7 @@ function frame(now) {
     game.time += dt;
     if (game.phase === "run") updateSection(dt);
     else if (game.phase === "enter") updateEntry(dt);
+    else if (game.waitUntil && game.time >= game.waitUntil) reopenDoors();
     drawTrack();
   }
   requestAnimationFrame(frame);
@@ -402,6 +418,7 @@ function frame(now) {
 
 /* Controles */
 
+document.body.style.setProperty("--think",`${thinkSeconds}s`);
 castle.innerHTML = castleSVG;
 $("#princesses").innerHTML = princesses.map(princess => `<button data-id="${princess.id}">${drawPrincess(princess)}</button>`).join("");
 $("#languages").onclick = ({target}) => {
@@ -451,7 +468,7 @@ document.addEventListener("keydown",event => {
   // As letras respondem às perguntas, então a pausa fica no Esc e não no P.
   if (key === "ESCAPE") pause();
   else if (game.phase === "ask") {
-    const button = [...doors.children].find(door => !door.disabled && door.textContent === key);
+    const button = freeDoor(key);
     if (button) choose(button);
   }
 });

@@ -5,6 +5,7 @@ const texts = {
     courses: {numbers: "Zahlen", letters: "Buchstaben", words: "Wörter"},
     count: "Wie viele Edelsteine?",
     countAgain: "Zähl noch mal!",
+    think: "Denk gut nach!",
     find: name => `Finde die ${name}!`,
     after: (a, b) => `${a}, ${b}, und dann?`,
     letter: (name, word) => `Finde das ${name}, wie ${word}!`,
@@ -28,6 +29,7 @@ const texts = {
     courses: {numbers: "Números", letters: "Letras", words: "Palavras"},
     count: "Quantas joias?",
     countAgain: "Conte de novo!",
+    think: "Pense bem!",
     find: name => `Cadê o ${name}?`,
     after: (a, b) => `${a}, ${b}, e depois?`,
     letter: (name, word) => `Cadê a letra ${name}, de ${word}?`,
@@ -172,7 +174,7 @@ function allPhrases(lang) {
   const letters = alphabet.map(letter => letterName(lang,letter));
   const spelled = words[lang].flatMap(Object.keys);
   return [
-    t.title, t.jump, t.done, t.record, t.count, t.countAgain,
+    t.title, t.jump, t.done, t.record, t.count, t.countAgain, t.think,
     ...names, ...names.map(t.find), ...names.map(t.not.numbers),
     ...names.slice(2).map((_,i) => t.after(names[i],names[i+1])),
     ...letters, ...letters.map(t.not.letters),

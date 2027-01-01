@@ -86,7 +86,21 @@ nav svg, #listen svg, .big svg { width: 24px; fill: none; stroke: currentColor; 
 #doors.letters button { flex-basis: min(12vw, 20vh); height: min(24vh, 30vw); font-size: min(10vh, 10vw) }
 #doors .open { background: radial-gradient(circle at 50% 70%, #fffbe0, #ffdf6b) }
 #doors.letters :disabled, .paused #doors, .paused #prompt { visibility: hidden }
-#doors .wrong { background: #a99bb0; opacity: .55; animation: shake .4s }
+#doors .wrong { background: #a99bb0; animation: shake .4s }
+.thinking #doors button { opacity: .6; cursor: default }
+.thinking #doors :not(.wrong) { color: #0000; -webkit-text-stroke-color: #0000 }
+.thinking #prompt::after {
+  content: "";
+  position: absolute;
+  inset: auto 24px -16px;
+  height: 12px;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  background: var(--gold);
+  transform-origin: left;
+  animation: wait var(--think) linear forwards;
+}
+.paused #prompt::after { animation-play-state: paused }
 #castle { position: absolute; left: 50%; bottom: calc(var(--ground) - 5px); width: min(62vh, 80vw); translate: -50% }
 #wall, #castle, #hero { will-change: transform }
 
@@ -127,6 +141,9 @@ nav svg, #listen svg, .big svg { width: 24px; fill: none; stroke: currentColor; 
   background: var(--cream);
 }
 #track::after { content: "🏰"; position: absolute; right: -16px; top: -14px; font-size: 26px }
+#stars b { position: absolute; top: -9px; translate: -50%; color: white; font-size: 24px; line-height: 1; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill }
+#stars .won { color: var(--gold) }
+#stars .lost { opacity: .35 }
 #track i { position: absolute; top: -20px; left: 0; width: 44px; margin-left: -22px }
 #ghost { opacity: .55; filter: grayscale(1) brightness(1.5) }
 #clock {
@@ -220,6 +237,7 @@ h1, #panel h2 {
 @keyframes bob { to { translate: 0 -5% } }
 @keyframes step { from { transform: translateX(-9px) rotate(28deg) } to { transform: translateX(9px) rotate(-28deg) } }
 @keyframes shake { 25% { translate: -9px } 75% { translate: 9px } }
+@keyframes wait { to { transform: scaleX(0) } }
 @keyframes hop { to { translate: 0 -16% } }
 @keyframes tap { to { translate: 0 18%; scale: .85 } }
 @keyframes pop { 50% { scale: 1.5 } }
