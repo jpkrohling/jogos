@@ -2,8 +2,8 @@ const texts = {
   de: {
     code: "de",
     title: "Ranger-Mission",
-    courses: {read: "Lesen", build: "Schreiben", math: "Rechnen"},
-    levels: {read: ["Wort","Bild","Satz"], build: ["Hase","Brille","Satz"], math: ["8 + 7","Mauer","Rätsel"]},
+    courses: {read: "Lesen", write: "Schreiben", math: "Rechnen"},
+    levels: {read: ["Wort","Bild","Satz"], write: ["Hase","Biene","Brille","Satz"], math: ["8 + 7","Mauer","Rätsel"]},
     find: word => `Wo steht ${word}?`,
     readWord: "Lies das Wort!",
     fits: "Was passt?",
@@ -28,8 +28,8 @@ const texts = {
   pt: {
     code: "pt-BR",
     title: "Missão Ranger",
-    courses: {read: "Ler", build: "Escrever", math: "Calcular"},
-    levels: {read: ["Palavra","Figura","Frase"], build: ["gato","queijo","Frase"], math: ["8 + 7","Muro","Desafio"]},
+    courses: {read: "Ler", write: "Escrever", math: "Calcular"},
+    levels: {read: ["Palavra","Figura","Frase"], write: ["gato","carro","queijo","Frase"], math: ["8 + 7","Muro","Desafio"]},
     find: word => `Onde está escrito ${word}?`,
     readWord: "Leia a palavra!",
     fits: "O que combina?",
@@ -168,12 +168,12 @@ function numberTask(answer, show, say, praise) {
   return {say, praise, show, parts: [String(answer)], options: shuffle([answer,...near]).map(String)};
 }
 
-function spell(level) {
+function spell(list, extras) {
   return {
-    keys: lang => Object.keys(spelling[lang][level]),
+    keys: lang => Object.keys(spelling[lang][list]),
     build(lang, key) {
-      const extra = shuffle(alphabet.filter(letter => !key.toLowerCase().includes(letter))).slice(0,2);
-      return {say: texts[lang].build(key), praise: key, show: spelling[lang][level][key], parts: [...key], options: shuffle([...key,...extra])};
+      const extra = shuffle(alphabet.filter(letter => !key.toLowerCase().includes(letter))).slice(0,extras);
+      return {say: texts[lang].build(key), praise: key, show: spelling[lang][list][key], parts: [...key], options: shuffle([...key,...extra])};
     },
   };
 }
@@ -203,10 +203,12 @@ const courses = {
       },
     },
   ]},
-  build: {gates: 6, levels: [
-    spell(0),
-    spell(1),
+  write: {gates: 6, levels: [
+    spell(0,0),
+    spell(1,0),
+    spell(1,2),
     {
+      afterAll: true, // só abre depois das fases anteriores
       // A maiúscula e o ponto final deixam uma só ordem possível.
       keys: lang => Object.keys(sentences[lang]),
       build(lang, key) {

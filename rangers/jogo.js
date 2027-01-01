@@ -133,7 +133,8 @@ function drawMenu() {
   $("#courses").innerHTML = Object.entries(t.levels).map(([course,levels]) => `
     <div class="course"><h2>${t.courses[course]}</h2><div>${levels.map((label,level) => {
       const record = save.records[trackKey(course,level)];
-      return `<button data-course="${course}" data-level="${level}" aria-label="${t.courses[course]}, ${t.level} ${level+1}">${label}<small>${record ? `★ ${seconds(record.at(-1))}` : ""}</small></button>`;
+      const locked = courses[course].levels[level].afterAll && range(0,level-1).some(previous => !save.records[trackKey(course,previous)]);
+      return `<button ${locked ? "disabled" : ""} data-course="${course}" data-level="${level}" aria-label="${t.courses[course]}, ${t.level} ${level+1}">${label}<small>${locked ? "🔒" : record ? `★ ${seconds(record.at(-1))}` : ""}</small></button>`;
     }).join("")}</div></div>`).join("");
 }
 
@@ -460,7 +461,7 @@ $("#rangers").onclick = ({target}) => {
 };
 $("#courses").onclick = ({target}) => {
   const button = target.closest("button");
-  if (button) startGame(button.dataset.course,Number(button.dataset.level));
+  if (button && !button.disabled) startGame(button.dataset.course,Number(button.dataset.level));
 };
 $("#again").onclick = () => game.paused ? resume() : startGame(game.course,game.level);
 $("#home").onclick = showMenu;
