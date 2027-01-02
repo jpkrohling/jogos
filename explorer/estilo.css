@@ -1,0 +1,255 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  --ink: #1c2b3a;
+  --gold: #ffcb3d;
+  --cream: #fffaf0;
+  --ground: 20vh;
+  --sky: #8fdcff;
+  --hill: #8ecf7a;
+  --bush: #4caf5a;
+  --soil: #e8c27a;
+}
+[data-trip=south] { --sky: #a5ecdc; --hill: #4fb878; --bush: #1f8a50; --soil: #c98f55 }
+[data-trip=africa] { --sky: #ffd996; --hill: #eaa455; --bush: #a9a23c; --soil: #f2cf85 }
+[data-trip=north] { --sky: #c5e4ff; --hill: #9fb6d8; --bush: #3c8f74; --soil: #dfe9f3 }
+[data-trip=asia] { --sky: #ffd0dc; --hill: #b79ad8; --bush: #5aa870; --soil: #e6c9a0 }
+body {
+  --distance: 0px;
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  color: var(--ink);
+  background: var(--sky);
+  font: 800 18px/1.2 ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  text-align: center;
+}
+button {
+  padding: 0;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 5px solid #2368e8; outline-offset: 3px }
+svg { display: block }
+.banner { border: 3px solid var(--ink); border-radius: 5px; overflow: hidden }
+
+#world { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(var(--sky), #fff 90%) }
+#hills, #bushes, #ground { position: absolute; left: 0; right: 0; transition: 1.5s linear }
+#hills { bottom: var(--ground); height: 36vh; background: var(--hill); mask: url(colinas.svg) calc(var(--distance) * .25) 0 / auto 100% repeat-x; -webkit-mask: url(colinas.svg) calc(var(--distance) * .25) 0 / auto 100% repeat-x; transition-property: mask-position, -webkit-mask-position }
+#bushes { bottom: calc(var(--ground) - 1px); height: 12vh; background: var(--bush); mask: url(moitas.svg) calc(var(--distance) * .6) 0 / auto 100% repeat-x; -webkit-mask: url(moitas.svg) calc(var(--distance) * .6) 0 / auto 100% repeat-x; transition-property: mask-position, -webkit-mask-position }
+#ground { bottom: 0; height: var(--ground); border-top: 5px solid var(--ink); background: repeating-linear-gradient(90deg, #0002 0 60px, #0000 60px 160px) var(--distance) 55% / 160px 8px repeat-x var(--soil); transition-property: background-position }
+#hero { position: absolute; left: 4vw; bottom: calc(var(--ground) * .35); width: min(26vh, 24vw) }
+.explorer { width: 100%; overflow: visible }
+.leg { transform-origin: 0 -28px }
+.walking .explorer { animation: bob .3s infinite alternate }
+.walking .leg { animation: step .3s infinite alternate ease-in-out }
+.walking .other { animation-direction: alternate-reverse }
+.happy .explorer { animation: hop .3s infinite alternate ease-out }
+#block { position: absolute; right: 5vw; bottom: calc(var(--ground) * .6); font-size: min(26vh, 26vw); line-height: 1; animation: enter .5s }
+#block.solved span { display: block; animation: vanish .5s .5s forwards }
+#block em { position: absolute; inset: 0; font-style: normal; animation: drop .5s }
+#chest { position: absolute; right: 5vw; bottom: calc(var(--ground) * .4); width: min(36vh, 34vw); animation: enter .5s }
+#chest div { position: absolute; inset: 56% 0 auto; display: flex; justify-content: center; gap: 6%; font-size: min(6vh, 6vw); line-height: 1 }
+#chest .open { animation: vanish .5s forwards }
+#chest > svg { overflow: visible }
+#chest .lid { transform-origin: 14px 80px; transition: transform .6s }
+#chest .gold { opacity: 0 }
+#chest.opened .lid { transform: rotate(-38deg) }
+#chest.opened .gold { opacity: 1 }
+
+#map { position: absolute; inset: 0; padding: 166px 12px 12px; background: #58bdec }
+#map > svg { width: 100%; height: 100%; overflow: visible }
+.land { fill: #7ccf6c; stroke: var(--ink); stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; cursor: pointer }
+.land[data-id=south] { fill: #ffb64d }
+.land[data-id=africa] { fill: #f4df5e }
+.land[data-id=europe] { fill: #c58bea }
+.land[data-id=asia] { fill: #ff8f86 }
+.land[data-id=australia] { fill: #6fe0c8 }
+.land.right, .land.lit { stroke-width: 5px; filter: brightness(1.12) }
+.land.wrong { filter: brightness(.7) }
+.land.hint { animation: blink .5s infinite alternate }
+.pin { animation: enter-pin .35s }
+.pin > path { stroke: var(--ink); stroke-width: 4px; vector-effect: non-scaling-stroke }
+.pin > circle { fill: var(--ink) }
+
+#stars { position: absolute; top: max(14px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); font-size: clamp(16px, 2.6vw, 28px); line-height: 1; white-space: nowrap }
+#stars b { color: white; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill }
+#stars .won { color: var(--gold) }
+#stars .lost { opacity: .35 }
+nav { position: absolute; z-index: 3; display: flex; gap: 6px; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)) }
+nav button { width: 46px; height: 46px; border-width: 3px; border-radius: 50%; background: var(--cream) }
+nav svg { width: 24px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linejoin: round }
+#sound[aria-pressed=true] #mute, #sound[aria-pressed=false] #waves { display: none }
+
+#prompt {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 24px 6px 8px;
+  border: 5px solid var(--ink);
+  border-radius: 46px;
+  background: white;
+}
+#globe { flex: none; width: 76px; border: 0; border-radius: 50%; background: none }
+#globe.talking { animation: hop-small .25s infinite alternate }
+#globe .mouth { transform-origin: 0 14px; transform: scaleY(.35) }
+#globe.talking .mouth { animation: talk .18s infinite alternate }
+#picture:empty { display: none }
+#picture .banner { width: clamp(66px, 10vw, 105px) }
+#text { margin: 0; font-size: clamp(19px, 3.1vw, 34px) }
+#text b { color: #c92a4b }
+#text .capital { font-size: 1.35em }
+.speak #text { animation: hop-small .4s infinite alternate }
+
+#choices {
+  --size: min(25vh, 17vw);
+  position: absolute;
+  top: 170px;
+  bottom: calc(var(--ground) + 1vh);
+  left: 24vw;
+  right: 24vw;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 14px;
+}
+#choices button { position: relative; padding: 10px; box-shadow: 0 6px var(--ink) }
+#choices button > span { display: block; font-size: calc(var(--size) * .58); line-height: 1.15 }
+#choices.item button { width: calc(var(--size) * .95) }
+#choices.item, #choices.flag { display: grid; grid-template-columns: repeat(2, max-content) }
+#choices.flag .banner { width: calc(var(--size) * 1.15) }
+#choices small { display: none; font-size: clamp(13px, 1.9vw, 20px) }
+#choices .named small, .quiet #choices:not(.capital, .which) small { display: block }
+#choices.which small .banner { width: 54px; margin: 4px auto 0 }
+#choices:is(.capital, .which) { flex-direction: column; flex-wrap: nowrap }
+#choices:is(.capital, .which) button { min-width: min(330px, 100%); padding: 1.4vh 22px }
+#choices:is(.capital, .which) button > span { font-size: clamp(21px, 5vh, 38px); text-transform: capitalize }
+#choices .reading { background: #fff0b8; scale: 1.06 }
+#choices .right { background: #a5eb9b }
+#choices .wrong { background: #ffc4bd; animation: shake .4s }
+#choices .hint { animation: glow .5s infinite alternate }
+#choices.solved button:not(.right) { opacity: .25 }
+
+/* Em "Can you see", as figuras espiam por trás das moitas. */
+#choices.sight { top: auto; bottom: calc(var(--ground) * .55); right: 3vw; flex-wrap: nowrap; align-items: end; gap: 2vw }
+#choices.sight button { flex: 1; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none }
+#choices.sight button > span { font-size: min(21vh, 15vw); line-height: 1.1; translate: 0 18%; transition: translate .3s }
+#choices.sight button:nth-child(even) { margin-bottom: 7vh }
+#choices.sight button::after { content: ""; display: block; position: relative; height: min(9vh, 7vw); margin: 0 4%; border: 4px solid var(--ink); border-radius: 50% 50% 14px 14px / 80% 80% 14px 14px; background: var(--bush) }
+#choices.sight .named > span { translate: 0 -12% }
+#choices.sight small { position: absolute; z-index: 1; left: 50%; bottom: 6px; translate: -50%; padding: 2px 10px; border-radius: 12px; background: white; white-space: nowrap }
+
+#menu, #panel, #passport { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 62px 14px 16px; overflow-y: auto }
+#menu, #passport { justify-content: safe center; gap: 2.6vh }
+h1, h2 {
+  margin: 0;
+  color: var(--gold);
+  font-size: clamp(32px, min(8.4vw, 11vh), 84px);
+  font-weight: 900;
+  line-height: 1;
+  -webkit-text-stroke: .16em var(--ink);
+  paint-order: stroke fill;
+}
+h2 { font-size: clamp(28px, min(6vw, 8vh), 58px) }
+#explorers { display: flex; gap: 10px }
+#explorers button { width: min(20vw, 17vh, 118px); padding: 6px 8px 4px }
+#explorers [aria-pressed=true] { background: var(--gold); box-shadow: 0 0 0 4px var(--ink) }
+#trips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 980px }
+#trips button { flex: 0 1 220px; padding: 10px 8px; box-shadow: 0 6px var(--ink); font-size: clamp(16px, 2.2vw, 22px) }
+#trips span { display: flex; justify-content: center; gap: 5px; height: 36px; margin-bottom: 4px; font-size: 30px; line-height: 36px }
+#trips .banner { width: 46px; border-width: 2px }
+#trips small { display: block; min-height: 1.2em; font-size: 16px }
+#trips :disabled { opacity: .6; cursor: default }
+#open-passport { background: #bfe3ff }
+#stamps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 880px }
+#stamps button { min-height: 15vh; padding: 8px 4px; border-width: 3px; background: var(--cream); font-size: clamp(12px, 1.9vw, 18px) }
+#stamps .banner { width: min(70px, 80%); margin: 0 auto 4px }
+#stamps b, #stamps small { display: block }
+#stamps :disabled { border-style: dashed; opacity: .6; cursor: default }
+#stamps i { font: inherit; font-size: 34px }
+#panel { gap: 2.4vh; padding-top: max(70px, 11vh) }
+#panel p { margin: 0; font-size: clamp(24px, 4.4vh, 38px) }
+#panel div { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px }
+#prize { font-size: 15vh; line-height: 1 }
+#prize .banner { width: min(24vw, 130px); animation: stamp .4s backwards }
+#prize .banner:nth-child(2) { animation-delay: .3s }
+#prize .banner:nth-child(3) { animation-delay: .6s }
+.big { padding: 12px 28px; border-radius: 40px; box-shadow: 0 5px var(--ink); font-size: 24px }
+#again, #go { background: var(--gold) }
+#go { position: absolute; z-index: 2; right: 4vw; bottom: 5vh; padding: 14px 40px; font-size: 30px; white-space: nowrap; animation: pulse .6s infinite alternate }
+
+@keyframes bob { to { translate: 0 -4% } }
+@keyframes step { from { transform: rotate(26deg) } to { transform: rotate(-26deg) } }
+@keyframes hop { to { translate: 0 -14% } }
+@keyframes hop-small { to { translate: 0 -5% } }
+@keyframes talk { to { transform: scaleY(1) } }
+@keyframes enter { from { translate: 40vw } }
+@keyframes enter-pin { from { opacity: 0 } }
+@keyframes drop { from { translate: -40vw -20vh } }
+@keyframes vanish { to { scale: 0; opacity: 0 } }
+@keyframes stamp { from { scale: 2.4; opacity: 0 } }
+@keyframes pulse { to { scale: 1.07 } }
+@keyframes glow { to { background: #ffe06b; box-shadow: 0 0 0 7px var(--gold) } }
+@keyframes blink { to { filter: brightness(1.35) } }
+@keyframes shake { 25% { translate: -9px } 75% { translate: 9px } }
+
+@media (orientation: portrait) {
+  #prompt { top: 104px; border-radius: 34px }
+  #map { padding-top: 220px }
+  #stars { top: 66px; font-size: min(28px, 5.6vw) }
+  #choices { --size: min(21vh, 38vw); top: 250px; left: 3vw; right: 3vw; bottom: calc(var(--ground) + 15vh) }
+  #choices.flag .banner { width: 38vw }
+  #choices.sight { left: 2vw; right: 2vw; bottom: calc(var(--ground) + 17vh); flex-wrap: wrap }
+  #choices.sight button { flex: 0 0 44% }
+  #choices.sight .named > span { translate: 0 }
+  #go { right: 50%; translate: 50% }
+  #choices.sight button > span { font-size: min(15vh, 30vw) }
+  #choices.sight button:nth-child(even) { margin-bottom: 0 }
+  #hero { width: min(20vh, 32vw) }
+  #block { font-size: min(18vh, 32vw) }
+  #stamps { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  #stamps button { min-height: 12vh }
+  #trips button { flex-basis: 45% }
+}
+@media (max-height: 480px) {
+  #menu { gap: 10px; padding-top: 12px }
+  #trips { gap: 8px }
+  #trips button { flex-basis: 150px; padding: 5px; font-size: 15px }
+  #trips span { height: 26px; line-height: 26px; font-size: 22px; margin-bottom: 0 }
+  #trips .banner { width: 32px }
+  #trips small { font-size: 13px }
+  #prompt { top: 44px; min-height: 0; padding-block: 2px; border-width: 4px }
+  #globe { width: 54px }
+  #text { font-size: 20px }
+  #map { padding-top: 112px }
+  #choices { top: 104px }
+  #choices.item small { font-size: 11px }
+  #choices.item, #choices.flag { grid-template-columns: repeat(4, max-content) }
+  #choices.flag { left: 20vw; right: 2vw }
+  #panel { gap: 8px; padding-top: 50px }
+  #prize { font-size: 60px }
+  #prize .banner { width: 76px }
+  #go { padding: 8px 28px; font-size: 24px }
+}
+@media (prefers-reduced-motion: reduce) {
+  #choices .wrong, .walking .explorer, #globe.talking, #go { animation: none }
+}

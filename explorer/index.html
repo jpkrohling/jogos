@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>World Explorer</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="desenhos.js"></script>
+  <script defer src="licoes.js"></script>
+  <script defer src="jogo.js"></script>
+</head>
+<body>
+  <div id="world">
+    <div id="hills"></div>
+    <div id="bushes"></div>
+    <div id="ground"></div>
+    <div id="block" hidden></div>
+    <div id="chest" hidden></div>
+    <div id="hero" hidden></div>
+  </div>
+  <div id="map" hidden></div>
+  <div id="stars" role="img" hidden></div>
+  <div id="prompt" hidden>
+    <button id="globe" aria-label="Listen again"></button>
+    <div id="picture"></div>
+    <p id="text"></p>
+  </div>
+  <div id="choices" hidden></div>
+  <button id="go" class="big" hidden>Let's go!</button>
+  <main id="menu">
+    <h1>World Explorer</h1>
+    <div id="explorers"></div>
+    <div id="trips"></div>
+  </main>
+  <section id="passport" hidden>
+    <h2>My passport</h2>
+    <div id="stamps"></div>
+  </section>
+  <section id="panel" hidden>
+    <h2></h2>
+    <div id="prize"></div>
+    <p></p>
+    <div>
+      <button id="again" class="big">Play again</button>
+      <button id="home" class="big">Menu</button>
+    </div>
+  </section>
+  <nav>
+    <button id="back" aria-label="Menu" hidden><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M6 10v10h12V10"/></svg></button>
+    <button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path id="mute" d="M16 9l6 6m-6 0 6-6"/></svg></button>
+    <button id="full" aria-label="Full screen" hidden><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+  </nav>
+</body>
+</html>
