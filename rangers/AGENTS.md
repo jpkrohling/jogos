@@ -8,7 +8,7 @@ O desafio foi escolhido pela criança. Não inclua pistas nem pausas para pensar
 - Arte → os heróis são desenhos originais. Não use nomes, símbolos ou uniformes de séries existentes.
 - Texto novo → inclua nos dois idiomas em `texts`.
 - Palavra nova → em `lookalikes`, junte três palavras parecidas e dê figura só às que não deixam dúvida. Em `sentences`, a primeira opção é a certa, e as palavras da frase só podem ter uma ordem possível, porque ela também serve para montar.
-- Voz → as falas são gravações do ElevenLabs em `vozes/`, com nomes dados por `phraseFile()`. `allPhrases()` reúne as falas das lições. Rode `node rangers/vozes/gerar.mjs` para ver o que falta e grave com a mesma voz, a Jessica (`cgSgspJ2msm6clMCkdW9`). A gravação gasta créditos e lê a chave só de `ELEVENLABS_API_KEY`. Sem som, toda pergunta precisa continuar clara na tela.
+- Voz → as falas são gravações do ElevenLabs em `vozes/`, com nomes dados por `phraseFile()`. `allPhrases()` reúne as falas das lições. Rode `node rangers/vozes/gerar.mjs` para ver o que falta e `node rangers/vozes/gerar.mjs gravar` para gravar. O gerador fixa a voz de cada idioma: Jessica em alemão e Raquel, brasileira, em português. A gravação gasta créditos e lê a chave só de `ELEVENLABS_API_KEY`. Sem som, toda pergunta precisa continuar clara na tela.
 - `localStorage` guarda idioma, herói, recordes e respostas erradas em `missao-ranger`. Até três respostas erradas voltam na próxima corrida da mesma fase. Mudar o número de portões invalida os recordes, que guardam o tempo de chegada a cada portão.
 
 ## Teste rápido

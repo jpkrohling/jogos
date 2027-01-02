@@ -6,7 +6,7 @@ O relógio conta para cima. Não há derrota nem limite de tempo. Acertar de pri
 
 - Texto novo → inclua nos dois idiomas em `texts`.
 - Palavra nova → use só letras de A a Z, com o número de letras da fase, e um emoji que a criança ligue à palavra falada.
-- Voz → as falas são gravações do ElevenLabs em `vozes/`, com nomes dados por `phraseFile()`. Toda fala nova entra em `allPhrases()`. Depois rode `node princesas/vozes/gerar.mjs` para ver o que falta e grave com a mesma voz, a Jessica (`cgSgspJ2msm6clMCkdW9`). A gravação gasta créditos e lê a chave só de `ELEVENLABS_API_KEY`. Se uma gravação falhar ou o som estiver desligado, `showPrompt()` mostra a resposta em joias ou letras.
+- Voz → as falas são gravações do ElevenLabs em `vozes/`, com nomes dados por `phraseFile()`. Toda fala nova entra em `allPhrases()`. Depois rode `node princesas/vozes/gerar.mjs` para ver o que falta e `node princesas/vozes/gerar.mjs gravar` para gravar. O gerador fixa a voz de cada idioma: Jessica em alemão e Raquel, brasileira, em português. A gravação gasta créditos e lê a chave só de `ELEVENLABS_API_KEY`. Se uma gravação falhar ou o som estiver desligado, `showPrompt()` mostra a resposta em joias ou letras.
 - `localStorage` guarda idioma, princesa, recordes e respostas erradas em `corrida-das-princesas`. Até três respostas erradas voltam na próxima corrida da mesma fase. Mudar o número de portões invalida os recordes, que guardam o tempo de chegada a cada portão.
 
 ## Teste rápido
